@@ -705,3 +705,146 @@ def delete_quiz_question(question_id: int):
     db.session.delete(qq)
     db.session.commit()
     return jsonify({"success": True, "message": "Quiz question deleted."}), 200
+
+
+@admin_bp.route("/quizzes/<int:question_id>", methods=["PUT"])
+@admin_bp.route("/quizzes/questions/<int:question_id>", methods=["PUT"])
+@login_required
+@role_required("admin")
+def update_quiz_question(question_id: int):
+    """Update an existing quiz MCQ."""
+    qq = QuizQuestion.query.get(question_id)
+    if not qq:
+        return jsonify({"success": False, "error": "NotFound", "message": "Quiz question not found."}), 404
+
+    data = request.get_json(silent=True) or {}
+    for field in ("question_text", "option_a", "option_b", "option_c", "option_d", "explanation", "difficulty"):
+        if field in data:
+            setattr(qq, field, str(data[field]).strip())
+    if "correct_option" in data and str(data["correct_option"]).strip().upper() in ("A", "B", "C", "D"):
+        qq.correct_option = str(data["correct_option"]).strip().upper()
+    if "target_level" in data:
+        qq.target_level = int(data["target_level"])
+    if "skill_id" in data and Skill.query.get(data["skill_id"]):
+        qq.skill_id = int(data["skill_id"])
+
+    db.session.commit()
+    return jsonify({"success": True, "data": qq.to_dict(include_answer=True), "message": "Quiz question updated."}), 200
+
+
+@admin_bp.route("/resources/<int:resource_id>", methods=["PUT"])
+@login_required
+@role_required("admin")
+def update_learning_resource(resource_id: int):
+    """Update an existing learning resource."""
+    lr = LearningResource.query.get(resource_id)
+    if not lr:
+        return jsonify({"success": False, "error": "NotFound", "message": "Learning resource not found."}), 404
+
+    data = request.get_json(silent=True) or {}
+    if "title" in data:
+        lr.title = str(data["title"]).strip()
+    if "url" in data:
+        lr.url = str(data["url"]).strip()
+    if "resource_type" in data:
+        lr.resource_type = str(data["resource_type"]).strip()
+    if "estimated_hours" in data:
+        lr.estimated_hours = float(data["estimated_hours"])
+    if "difficulty_level" in data:
+        lr.difficulty_level = str(data["difficulty_level"]).strip()
+    if "skill_id" in data and Skill.query.get(data["skill_id"]):
+        lr.skill_id = int(data["skill_id"])
+
+    db.session.commit()
+    return jsonify({"success": True, "data": lr.to_dict(), "message": "Learning resource updated."}), 200
+
+
+# ============================================================================
+# 10. FRONTEND-ALIGNED ADMIN ALIASES (OPPORTUNITIES, APPLICATIONS, SKILLS, PREREQS)
+# ============================================================================
+@admin_bp.route("/opportunities", methods=["GET", "POST"])
+@login_required
+@role_required("admin")
+def admin_opportunities_proxy():
+    from app.blueprints.opportunities.routes import list_opportunities, create_opportunity
+    return list_opportunities() if request.method == "GET" else create_opportunity()
+
+
+@admin_bp.route("/opportunities/<int:opp_id>", methods=["GET", "PUT", "DELETE"])
+@login_required
+@role_required("admin")
+def admin_opportunity_detail_proxy(opp_id: int):
+    from app.blueprints.opportunities.routes import get_opportunity_detail, update_opportunity, delete_opportunity
+    if request.method == "GET":
+        return get_opportunity_detail(opp_id)
+    if request.method == "PUT":
+        return update_opportunity(opp_id)
+    return delete_opportunity(opp_id)
+
+
+@admin_bp.route("/applications/<int:app_id>/status", methods=["PATCH", "PUT"])
+@login_required
+@role_required("admin")
+def admin_application_status_proxy(app_id: int):
+    from app.blueprints.applications.routes import update_application_status
+    return update_application_status(app_id)
+
+
+@admin_bp.route("/skills", methods=["GET", "POST"])
+@login_required
+@role_required("admin")
+def admin_skills_proxy():
+    from app.blueprints.skills.routes import list_skills, create_skill
+    return list_skills() if request.method == "GET" else create_skill()
+
+
+@admin_bp.route("/skills/<int:skill_id>", methods=["GET", "PUT", "DELETE"])
+@login_required
+@role_required("admin")
+def admin_skill_detail_proxy(skill_id: int):
+    from app.blueprints.skills.routes import get_skill_detail, update_skill, delete_skill
+    if request.method == "GET":
+        return get_skill_detail(skill_id)
+    if request.method == "PUT":
+        return update_skill(skill_id)
+    return delete_skill(skill_id)
+
+
+@admin_bp.route("/skills/prerequisites", methods=["GET", "POST"])
+@login_required
+@role_required("admin")
+def admin_all_prerequisites():
+    if request.method == "GET":
+        prereqs = SkillPrerequisite.query.all()
+        return jsonify({
+            "success": True,
+            "data": [p.to_dict() for p in prereqs],
+            "message": "Prerequisites retrieved."
+        }), 200
+
+    data = request.get_json(silent=True) or {}
+    skill_id = data.get("skill_id")
+    prereq_id = data.get("prerequisite_skill_id")
+    if not skill_id or not prereq_id:
+        return jsonify({"success": False, "error": "ValidationError", "message": "skill_id and prerequisite_skill_id required."}), 400
+    if int(skill_id) == int(prereq_id):
+        return jsonify({"success": False, "error": "ValidationError", "message": "A skill cannot be a prerequisite of itself."}), 400
+    if SkillPrerequisite.query.filter_by(skill_id=skill_id, prerequisite_skill_id=prereq_id).first():
+        return jsonify({"success": False, "error": "ConflictError", "message": "Prerequisite already exists."}), 409
+
+    sp = SkillPrerequisite(skill_id=skill_id, prerequisite_skill_id=prereq_id)
+    db.session.add(sp)
+    db.session.commit()
+    return jsonify({"success": True, "data": sp.to_dict(), "message": "Prerequisite added."}), 201
+
+
+@admin_bp.route("/skills/prerequisites/<int:prereq_link_id>", methods=["DELETE"])
+@login_required
+@role_required("admin")
+def admin_delete_prerequisite_by_id(prereq_link_id: int):
+    sp = SkillPrerequisite.query.get(prereq_link_id)
+    if not sp:
+        return jsonify({"success": False, "error": "NotFound", "message": "Prerequisite not found."}), 404
+    db.session.delete(sp)
+    db.session.commit()
+    return jsonify({"success": True, "message": "Prerequisite deleted."}), 200

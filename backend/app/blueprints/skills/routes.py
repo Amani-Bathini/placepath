@@ -1,7 +1,9 @@
 from flask import Blueprint, request, jsonify
 from app.extensions import db
-from app.models import Skill, SkillPrerequisite
-from app.utils.auth import login_required, role_required
+from app.models import Skill, SkillPrerequisite, Opportunity, JobRole
+from app.utils.auth import login_required, role_required, get_current_student
+from app.services.skill_engine import evaluate_skill_gap
+from app.services.recommender import get_student_skills_dict, evaluate_opportunity_matching
 
 skills_bp = Blueprint("skills", __name__)
 
@@ -120,4 +122,55 @@ def delete_skill(skill_id: int):
     return jsonify({
         "success": True,
         "message": "Skill deleted successfully."
+    }), 200
+
+
+@skills_bp.route("/gap/opportunity/<int:opp_id>", methods=["GET"])
+@login_required
+@role_required("student")
+def skill_gap_for_opportunity(opp_id: int):
+    """Explainable skill-gap breakdown for a specific opportunity."""
+    student = get_current_student()
+    opp = Opportunity.query.get(opp_id)
+    if not opp:
+        return jsonify({"success": False, "error": "NotFound", "message": "Opportunity not found."}), 404
+
+    eval_res = evaluate_opportunity_matching(opp, student)
+    return jsonify({
+        "success": True,
+        "data": eval_res,
+        "message": "Opportunity skill-gap analysis retrieved."
+    }), 200
+
+
+@skills_bp.route("/gap/role/<int:role_id>", methods=["GET"])
+@login_required
+@role_required("student")
+def skill_gap_for_role(role_id: int):
+    """Explainable skill-gap breakdown for a specific job role."""
+    student = get_current_student()
+    role = JobRole.query.get(role_id)
+    if not role:
+        return jsonify({"success": False, "error": "NotFound", "message": "Job role not found."}), 404
+
+    student_skills = get_student_skills_dict(student)
+    req_skills = [
+        {
+            "skill_id": rrs.skill.id,
+            "skill_name": rrs.skill.name,
+            "required_level": rrs.required_level,
+            "weight": rrs.weight,
+            "importance": rrs.importance,
+            "importance_multiplier": rrs.importance_multiplier,
+        }
+        for rrs in role.required_skills if rrs.skill
+    ]
+    gap_res = evaluate_skill_gap(req_skills, student_skills)
+    gap_res["role_id"] = role.id
+    gap_res["role_title"] = role.title
+
+    return jsonify({
+        "success": True,
+        "data": gap_res,
+        "message": "Role skill-gap analysis retrieved."
     }), 200

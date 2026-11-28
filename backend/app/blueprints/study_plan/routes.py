@@ -45,3 +45,40 @@ def generate_study_plan():
         "data": plan,
         "message": f"{weeks}-week study plan generated successfully."
     }), 200
+
+
+@study_plan_bp.route("/tasks/<task_id>", methods=["PATCH", "POST"])
+@login_required
+@role_required("student")
+def toggle_study_plan_task(task_id):
+    """Toggle completion status for a study plan topic (maps task_id / skill_id to SkillProgress)."""
+    from app.extensions import db
+    from app.models import SkillProgress, Skill, utc_now
+
+    student = get_current_student()
+    data = request.get_json(silent=True) or {}
+    completed = bool(data.get("completed", True))
+
+    try:
+        skill_id = int(str(task_id).split("_")[-1])
+    except ValueError:
+        return jsonify({"success": True, "data": {"task_id": task_id, "completed": completed}, "message": "Task updated."}), 200
+
+    skill = Skill.query.get(skill_id)
+    if skill and student:
+        prog = SkillProgress.query.filter_by(student_id=student.id, skill_id=skill.id).first()
+        new_status = "completed" if completed else "in_progress"
+        if not prog:
+            prog = SkillProgress(student_id=student.id, skill_id=skill.id, status=new_status)
+            db.session.add(prog)
+        else:
+            prog.status = new_status
+        if completed:
+            prog.completed_at = utc_now()
+        db.session.commit()
+
+    return jsonify({
+        "success": True,
+        "data": {"task_id": task_id, "completed": completed},
+        "message": "Study plan task updated."
+    }), 200

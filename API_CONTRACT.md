@@ -1,7 +1,7 @@
 # PlacePath – REST API Contract & Interface Specification
 
 **Single Source of Truth** for Frontend (Developer 1) and Backend (Developer 2).  
-All API endpoints follow REST conventions, explicit JSON envelopes, and standard HTTP status codes.
+All API endpoints follow strict REST conventions, explicit JSON envelopes, and standard HTTP response status codes.
 
 ---
 
@@ -33,8 +33,8 @@ All API endpoints follow REST conventions, explicit JSON envelopes, and standard
 ```json
 {
   "success": true,
-  "data": { ... },
-  "message": "Human-readable confirmation string"
+  "data": {},
+  "message": "Human readable confirmation message"
 }
 ```
 
@@ -45,7 +45,7 @@ All API endpoints follow REST conventions, explicit JSON envelopes, and standard
   "error": "ValidationError",
   "message": "Detailed explanation of failure",
   "details": [
-    { "field": "cgpa", "issue": "CGPA must be between 0.0 and 10.0." }
+    { "field": "email", "issue": "A valid email address is required." }
   ]
 }
 ```
@@ -56,18 +56,18 @@ All API endpoints follow REST conventions, explicit JSON envelopes, and standard
 
 | Module | Route Prefix | Phase | Status |
 | :--- | :--- | :--- | :--- |
-| **System Health** | `/api/health` | Phase 1 | Live / Active |
-| **Authentication & Session** | `/api/auth/` | Phase 2 | Live / Active |
-| **Student Profile & Skills** | `/api/student/` | Phase 3 | Live / Active |
-| **Opportunities & Eligibility** | `/api/opportunities/` | Phase 3 | Live / Active |
-| **Applications & Tracker** | `/api/applications/` | Phase 3 | Live / Active |
-| **Explainable Skill Engine** | `/api/skills/`, `/api/analysis/` | Phase 4 | Live / Active |
-| **What-If Simulator & Roadmap** | `/api/analysis/what-if`, `/api/roadmap/` | Phase 4 | Live / Active |
-| **Role Comparison** | `/api/analysis/role-comparison` | Phase 5 | Live / Active |
-| **Quizzes & Verification** | `/api/quizzes/` | Phase 5 | Live / Active |
-| **Resume Parser & Study Plan** | `/api/resume/`, `/api/study-plan/` | Phase 5 | Live / Active |
-| **Admin CRUD, Heatmap & Analytics** | `/api/admin/` | Phase 6 | Live / Active |
-| **Gamification, Autopsy, Card & Notifications** | `/api/student/`, `/api/applications/`, `/api/notifications/` | Phase 7 | Live / Active |
+| **System Health** | `/api/health` | Phase 1 | ✅ **Live / Active** |
+| **Authentication & Session** | `/api/auth/` | Phase 2 | ✅ **Live / Active** |
+| **Student Profile & Skills** | `/api/student/` | Phase 3 | ✅ **Live / Active** |
+| **Opportunities & Eligibility** | `/api/opportunities/` | Phase 3 | ✅ **Live / Active** |
+| **Applications & Tracker** | `/api/applications/` | Phase 3 | ✅ **Live / Active** |
+| **Explainable Skill Engine** | `/api/skills/`, `/api/analysis/` | Phase 4 | ✅ **Live / Active** |
+| **What-If Simulator & Roadmap**| `/api/analysis/what-if`, `/api/roadmap/` | Phase 4 | ✅ **Live / Active** |
+| **Role Comparison** | `/api/analysis/role-comparison` | Phase 5 | ✅ **Live / Active** |
+| **Quizzes & Verification** | `/api/quizzes/` | Phase 5 | ✅ **Live / Active** |
+| **Resume Parser & Study Plan**| `/api/resume/`, `/api/study-plan/` | Phase 5 | ✅ **Live / Active** |
+| **Admin CRUD, Heatmap & Analytics**| `/api/admin/` | Phase 6 | ✅ **Live / Active** |
+| **Gamification, Autopsy, Card & Notifications**| `/api/student/`, `/api/applications/`, `/api/notifications/` | Phase 7 | ✅ **Live / Active** |
 
 ---
 

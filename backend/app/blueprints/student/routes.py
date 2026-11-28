@@ -278,6 +278,38 @@ def add_or_update_skill():
     }), 200
 
 
+@student_bp.route("/skills/<int:skill_id>", methods=["PUT"])
+@login_required
+@role_required("student")
+def update_student_skill_level(skill_id: int):
+    """Update proficiency level (1 to 5) of an existing student skill."""
+    student = get_current_student()
+    if not student:
+        return jsonify({"success": False, "error": "NotFound", "message": "Profile not found."}), 404
+
+    data = request.get_json(silent=True) or {}
+    try:
+        proficiency = int(data.get("proficiency_level", 1))
+        if proficiency < 1 or proficiency > 5:
+            return jsonify({"success": False, "error": "ValidationError", "message": "Proficiency level must be between 1 and 5."}), 400
+    except (ValueError, TypeError):
+        return jsonify({"success": False, "error": "ValidationError", "message": "Invalid proficiency level."}), 400
+
+    record = StudentSkill.query.filter_by(student_id=student.id, skill_id=skill_id).first()
+    if not record:
+        return jsonify({"success": False, "error": "NotFound", "message": "Skill not associated with profile."}), 404
+
+    record.proficiency_level = proficiency
+    record.updated_at = utc_now()
+    db.session.commit()
+
+    return jsonify({
+        "success": True,
+        "data": record.to_dict(),
+        "message": "Skill proficiency updated successfully."
+    }), 200
+
+
 @student_bp.route("/skills/<int:skill_id>", methods=["DELETE"])
 @login_required
 @role_required("student")
@@ -383,17 +415,63 @@ def get_gamification_profile():
     logs = XPLog.query.filter_by(student_id=student.id).order_by(XPLog.created_at.desc()).limit(15).all()
 
     # Determine badges dynamically based on achievements
-    badges = []
-    if student.profile_completed_pct >= 80.0:
-        badges.append({"name": "Profile Pro", "icon": "bi-award", "desc": "Completed 80%+ of profile"})
-    if student.current_streak >= 3:
-        badges.append({"name": "Consistent Learner", "icon": "bi-fire", "desc": "Maintained 3+ days active streak"})
-    if len(student.skills) >= 5:
-        badges.append({"name": "Skill Collector", "icon": "bi-collection", "desc": "Added 5 or more technical skills"})
-    if any(s.is_verified for s in student.skills):
-        badges.append({"name": "Verified Pro", "icon": "bi-patch-check-fill", "desc": "Passed skill verification quiz"})
-    if len(student.applications) >= 1:
-        badges.append({"name": "Candidate", "icon": "bi-send-check", "desc": "Submitted first placement application"})
+    badges = [
+        {
+            "name": "Profile Pro",
+            "icon": "bi-award-fill",
+            "desc": "Completed 80%+ of profile",
+            "description": "Completed 80%+ of profile",
+            "unlocked": student.profile_completed_pct >= 80.0,
+        },
+        {
+            "name": "Consistent Learner",
+            "icon": "bi-fire",
+            "desc": "Maintained 3+ days active streak",
+            "description": "Maintained 3+ days active streak",
+            "unlocked": student.current_streak >= 3,
+        },
+        {
+            "name": "Skill Collector",
+            "icon": "bi-collection-fill",
+            "desc": "Added 5 or more technical skills",
+            "description": "Added 5 or more technical skills",
+            "unlocked": len(student.skills) >= 5,
+        },
+        {
+            "name": "Verified Pro",
+            "icon": "bi-patch-check-fill",
+            "desc": "Passed skill verification quiz",
+            "description": "Passed skill verification quiz",
+            "unlocked": any(s.is_verified for s in student.skills),
+        },
+        {
+            "name": "Candidate",
+            "icon": "bi-send-check-fill",
+            "desc": "Submitted first placement application",
+            "description": "Submitted first placement application",
+            "unlocked": len(student.applications) >= 1,
+        },
+    ]
+
+    # Build skill tree grouped by category
+    from collections import defaultdict
+    all_skills = Skill.query.order_by(Skill.category.asc(), Skill.name.asc()).all()
+    student_skill_map = {ss.skill_id: ss for ss in student.skills}
+    grouped_tree = defaultdict(list)
+    for sk in all_skills:
+        ss = student_skill_map.get(sk.id)
+        grouped_tree[sk.category].append({
+            "skill_id": sk.id,
+            "name": sk.name,
+            "proficiency_level": ss.proficiency_level if ss else 0,
+            "is_verified": ss.is_verified if ss else False,
+        })
+    skill_tree = [
+        {"category": cat, "nodes": nodes}
+        for cat, nodes in grouped_tree.items()
+    ]
+
+    serialized_logs = [log.to_dict() for log in logs]
 
     return jsonify({
         "success": True,
@@ -402,7 +480,9 @@ def get_gamification_profile():
             "level": student.level,
             "current_streak": student.current_streak,
             "badges": badges,
-            "activity_logs": [log.to_dict() for log in logs],
+            "skill_tree": skill_tree,
+            "xp_logs": serialized_logs,
+            "activity_logs": serialized_logs,
         },
         "message": "Gamification status retrieved successfully."
     }), 200

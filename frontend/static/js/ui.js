@@ -468,9 +468,9 @@ export function initAppShell({ role = "student", activeKey = "dashboard", user =
 export function getChartThemeColors() {
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
   return {
-    textColor: isLight ? "#475569" : "#94a3b8",
-    gridColor: isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.12)",
-    surfaceColor: isLight ? "#ffffff" : "#162038",
+    textColor: isLight ? "#5c4766" : "#d6c2d3",
+    gridColor: isLight ? "rgba(30, 24, 54, 0.08)" : "rgba(249, 168, 140, 0.14)",
+    surfaceColor: isLight ? "#ffffff" : "#302654",
   };
 }
 

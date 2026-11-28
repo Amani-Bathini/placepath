@@ -136,7 +136,11 @@ export async function apiRequest(endpoint, options = {}) {
   }
 
   if (!response.ok) {
-    const errObj = payload?.error || {};
+    const errObj = typeof payload?.error === "object" && payload?.error !== null ? payload.error : {};
+    const rawDetails = errObj.details ?? payload?.details ?? {};
+    const details = Array.isArray(rawDetails)
+      ? Object.fromEntries(rawDetails.map((d) => [d.field, d.issue || d.message]))
+      : rawDetails;
     const message =
       errObj.message ||
       payload?.message ||
@@ -161,8 +165,8 @@ export async function apiRequest(endpoint, options = {}) {
 
     throw new ApiError(message, {
       status: response.status,
-      code: errObj.code || `HTTP_${response.status}`,
-      details: errObj.details || {},
+      code: errObj.code || (typeof payload?.error === "string" ? payload.error : `HTTP_${response.status}`),
+      details,
     });
   }
 

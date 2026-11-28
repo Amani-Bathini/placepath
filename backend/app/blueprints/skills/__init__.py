@@ -1,3 +1,3 @@
-from flask import Blueprint
+from app.blueprints.skills.routes import skills_bp
 
-skills_bp = Blueprint("skills", __name__, url_prefix="/api/skills")
+__all__ = ["skills_bp"]

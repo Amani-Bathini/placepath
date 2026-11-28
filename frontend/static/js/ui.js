@@ -325,24 +325,32 @@ export function initAppShell({ role = "student", activeKey = "dashboard", user =
 
   // Populate user identity if available
   if (user) {
+    const normalizedName =
+      user.full_name || user.profile?.full_name || user.email || "Student";
+    const normalizedRole = user.role || "student";
+    const unreadCount =
+      typeof user.unread_notifications === "number"
+        ? user.unread_notifications
+        : null;
+
     const nameEl = document.getElementById("ppUserName");
     const roleEl = document.getElementById("ppUserRole");
     const avatarEl = document.getElementById("ppUserAvatar");
     const notifBadge = document.getElementById("ppNotifCount");
 
-    if (nameEl) nameEl.textContent = user.full_name || "User";
-    if (roleEl) roleEl.textContent = user.role === "admin" ? "Placement Officer" : "Student";
+    if (nameEl) nameEl.textContent = normalizedName;
+    if (roleEl) roleEl.textContent = normalizedRole === "admin" ? "Placement Officer" : "Student";
     if (avatarEl) {
-      const initials = (user.full_name || "U")
+      const initials = normalizedName
         .split(/\s+/)
         .slice(0, 2)
         .map((p) => p[0]?.toUpperCase() || "")
         .join("");
       avatarEl.textContent = initials || "U";
     }
-    if (notifBadge && typeof user.unread_notifications === "number") {
-      notifBadge.textContent = user.unread_notifications;
-      notifBadge.classList.toggle("d-none", user.unread_notifications <= 0);
+    if (notifBadge && unreadCount !== null) {
+      notifBadge.textContent = unreadCount;
+      notifBadge.classList.toggle("d-none", unreadCount <= 0);
     }
   }
 
@@ -357,6 +365,34 @@ export function initAppShell({ role = "student", activeKey = "dashboard", user =
       window.location.href = APP_ROUTES.LOGIN;
     });
   });
+}
+
+export function getChartThemeColors() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  return {
+    textColor: isLight ? "#475569" : "#94a3b8",
+    gridColor: isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.12)",
+    surfaceColor: isLight ? "#ffffff" : "#162038",
+  };
+}
+
+export function formatDate(isoString) {
+  if (!isoString) return "—";
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+export function getDaysRemaining(isoString) {
+  if (!isoString) return null;
+  const target = new Date(isoString);
+  if (Number.isNaN(target.getTime())) return null;
+  const diffMs = target.getTime() - Date.now();
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 }
 
 export function escapeHtml(str) {

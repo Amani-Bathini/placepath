@@ -60,6 +60,8 @@ class StudentProfile(db.Model):
     phone = db.Column(db.String(20), nullable=True)
     bio = db.Column(db.Text, nullable=True)
     headline = db.Column(db.String(255), nullable=True)
+    projects = db.Column(db.Text, nullable=True)  # JSON list of projects
+    certifications = db.Column(db.Text, nullable=True)  # JSON list of certifications
     resume_filename = db.Column(db.String(255), nullable=True)
     profile_completed_pct = db.Column(db.Float, default=0.0, nullable=False)
     xp_points = db.Column(db.Integer, default=0, nullable=False)
@@ -76,6 +78,30 @@ class StudentProfile(db.Model):
     skill_progresses = db.relationship("SkillProgress", back_populates="student", cascade="all, delete-orphan")
     xp_logs = db.relationship("XPLog", back_populates="student", cascade="all, delete-orphan")
 
+    def get_projects(self):
+        if not self.projects:
+            return []
+        try:
+            data = json.loads(self.projects)
+            return data if isinstance(data, list) else []
+        except Exception:
+            return []
+
+    def set_projects(self, projects_list):
+        self.projects = json.dumps(projects_list if isinstance(projects_list, list) else [])
+
+    def get_certifications(self):
+        if not self.certifications:
+            return []
+        try:
+            data = json.loads(self.certifications)
+            return data if isinstance(data, list) else []
+        except Exception:
+            return []
+
+    def set_certifications(self, certs_list):
+        self.certifications = json.dumps(certs_list if isinstance(certs_list, list) else [])
+
     def to_dict(self):
         return {
             "id": self.id,
@@ -88,6 +114,8 @@ class StudentProfile(db.Model):
             "phone": self.phone,
             "bio": self.bio,
             "headline": self.headline,
+            "projects": self.get_projects(),
+            "certifications": self.get_certifications(),
             "resume_filename": self.resume_filename,
             "profile_completed_pct": self.profile_completed_pct,
             "xp_points": self.xp_points,

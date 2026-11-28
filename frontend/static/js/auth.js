@@ -265,24 +265,31 @@ function initRegisterForm() {
 
 /**
  * Reusable guard for Phase 2+ Student & Admin pages.
+ * Normalizes both { user: {...} } and { user_id, email, role, profile: {...} }.
  */
 export async function requireAuth(expectedRole = null) {
-  try {
-    const res = await api.get(API_ENDPOINTS.AUTH.ME);
-    const user = res?.data?.user;
-    if (!user) {
-      window.location.href = APP_ROUTES.LOGIN;
-      return null;
-    }
-    if (expectedRole && user.role !== expectedRole) {
-      window.location.href =
-        user.role === "admin" ? APP_ROUTES.ADMIN_DASHBOARD : APP_ROUTES.STUDENT_DASHBOARD;
-      return null;
-    }
-    return user;
-  } catch {
+  const res = await api.get(API_ENDPOINTS.AUTH.ME);
+  const raw = res?.data?.user || res?.data;
+  if (!raw || (!raw.id && !raw.user_id)) {
+    window.location.href = APP_ROUTES.LOGIN;
     return null;
   }
+
+  const user = {
+    id: raw.id ?? raw.user_id,
+    email: raw.email,
+    role: raw.role || "student",
+    full_name: raw.full_name || raw.profile?.full_name || raw.email,
+    unread_notifications: raw.unread_notifications ?? 0,
+    profile: raw.profile || null,
+  };
+
+  if (expectedRole && user.role !== expectedRole) {
+    window.location.href =
+      user.role === "admin" ? APP_ROUTES.ADMIN_DASHBOARD : APP_ROUTES.STUDENT_DASHBOARD;
+    return null;
+  }
+  return user;
 }
 
 /* Auto-initialize on public / auth pages */

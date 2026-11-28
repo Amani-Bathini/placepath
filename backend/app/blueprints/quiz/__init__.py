@@ -1,3 +1,3 @@
-from flask import Blueprint
+from app.blueprints.quiz.routes import quiz_bp
 
-quiz_bp = Blueprint("quiz", __name__, url_prefix="/api/quizzes")
+__all__ = ["quiz_bp"]

@@ -1,67 +1,3 @@
-# PlacePath – API Contract (`API_CONTRACT.md`)
-
-> **Source of Truth** for Frontend ↔ Backend integration.  
-> Base URL (default local Flask): `/api/v1` (configurable in `frontend/static/js/config.js`).  
-> Neither developer should change endpoints, field names, or status codes here without updating this file and notifying the other developer.
-
----
-
-## 1. Global Conventions
-
-### 1.1 Content Type & Credentials
-- Request & response bodies use `application/json` (except file uploads such as resume PDF/DOCX, which use `multipart/form-data`).
-- Frontend sends `credentials: "include"` on all `fetch()` calls to support Flask session cookies (`HttpOnly`, `SameSite=Lax`).
-
-### 1.2 CSRF Protection (Flask-WTF)
-- Backend exposes a CSRF token via:
-  1. `<meta name="csrf-token" content="{{ csrf_token() }}">` in Flask-rendered HTML templates, **and/or**
-  2. `GET /api/v1/auth/csrf` returning `{ "success": true, "data": { "csrf_token": "..." } }`.
-- Frontend attaches `X-CSRFToken: <token>` header to all `POST`, `PUT`, `PATCH`, and `DELETE` requests.
-
-### 1.3 Standard JSON Response Envelope
-
-**Success (`2xx`):**
-```json
-{
-  "success": true,
-  "message": "Human-readable status message",
-  "data": {}
-}
-```
-
-**Error (`4xx` / `5xx`):**
-```json
-{
-  "success": false,
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "One or more fields failed validation.",
-    "details": {
-      "email": "Must be a valid email address."
-    }
-  }
-}
-```
-
-### 1.4 Standard HTTP Status Codes & Error Codes
-| HTTP Status | `error.code` | Meaning |
-| :--- | :--- | :--- |
-| `400` | `BAD_REQUEST` | Malformed JSON or missing required payload |
-| `401` | `UNAUTHORIZED` | Not logged in or session expired |
-| `403` | `FORBIDDEN` | Authenticated user lacks required role (`student` / `admin`) or invalid CSRF |
-| `404` | `NOT_FOUND` | Requested resource does not exist |
-| `409` | `CONFLICT` | Duplicate resource (e.g., email already registered, already applied) |
-| `422` | `VALIDATION_ERROR` | Field-level validation failed (`error.details` maps field name → error string) |
-| `500` | `INTERNAL_ERROR` | Unexpected server error |
-
----
-
-## 2. Phase 1 Endpoints — Authentication & Session
-
-### `GET /api/v1/auth/csrf`
-Fetch a fresh CSRF token when running decoupled or before mutating requests if no meta tag is present.
-
-- **Auth:** Public
 # PlacePath – REST API Contract & Interface Specification
 
 **Single Source of Truth** for Frontend (Developer 1) and Backend (Developer 2).  
@@ -69,36 +5,47 @@ All API endpoints follow strict REST conventions, explicit JSON envelopes, and s
 
 ---
 
-## 1. General API Conventions
+## 1. Global Conventions
 
-### Base URL
-- Local Development: `http://localhost:5000/api`
+### 1.1 Base URLs
+- Local Development: `http://localhost:5000/api` (and `/api/v1` for backward compatibility).
+- Both `/api/...` and `/api/v1/...` prefixes are registered and active in Flask.
 
-### Request Headers
-```http
-Content-Type: application/json
-Accept: application/json
-X-CSRFToken: <csrf-token-retrieved-from-meta-tag-or-cookie>
-```
-*Note: For multipart/form-data uploads (e.g. resume PDF), omit `Content-Type` header so browser automatically sets boundary.*
+### 1.2 Request Headers & Credentials
+- All API requests use `application/json` (except multipart file uploads such as resume PDFs, which use `multipart/form-data`).
+- Frontend sends `credentials: "include"` on all `fetch()` calls to support Flask session cookies (`HttpOnly`, `SameSite=Lax`).
+- Standard headers:
+  ```http
+  Content-Type: application/json
+  Accept: application/json
+  X-CSRFToken: <csrf-token>
+  ```
 
-### Standard Success Response Envelope (HTTP 200, 201)
+### 1.3 CSRF Protection (Flask-WTF)
+- Backend exposes CSRF tokens through:
+  1. `<meta name="csrf-token" content="{{ csrf_token() }}">` rendered on all HTML pages.
+  2. `GET /api/auth/csrf` (and `GET /api/v1/auth/csrf`) returning `{ "success": true, "data": { "csrf_token": "..." } }`.
+- Frontend attaches `X-CSRFToken` on all state-changing requests (`POST`, `PUT`, `PATCH`, `DELETE`).
+
+### 1.4 Standard JSON Response Envelope
+
+**Success (`200 OK`, `201 Created`):**
 ```json
 {
   "success": true,
-  "data": { ... },
-  "message": "Human readable confirmation string"
+  "data": {},
+  "message": "Human readable confirmation message"
 }
 ```
 
-### Standard Error Response Envelope (HTTP 400, 401, 403, 404, 405, 500)
+**Error (`400`, `401`, `403`, `404`, `409`, `500`):**
 ```json
 {
   "success": false,
-  "error": "ErrorCategory",
+  "error": "ValidationError",
   "message": "Detailed explanation of failure",
   "details": [
-    { "field": "cgpa", "issue": "CGPA must be a float between 0.0 and 10.0" }
+    { "field": "email", "issue": "A valid email address is required." }
   ]
 }
 ```
@@ -110,523 +57,84 @@ X-CSRFToken: <csrf-token-retrieved-from-meta-tag-or-cookie>
 | Module | Route Prefix | Phase | Status |
 | :--- | :--- | :--- | :--- |
 | **System Health** | `/api/health` | Phase 1 | ✅ **Live / Active** |
-| **Authentication & Session** | `/api/auth/` | Phase 2 | 📋 Contract Ready |
-| **Student Profile & Skills** | `/api/student/` | Phase 3 | 📋 Contract Ready |
-| **Opportunities & Eligibility** | `/api/opportunities/` | Phase 3 | 📋 Contract Ready |
-| **Applications & Tracker** | `/api/applications/` | Phase 3 | 📋 Contract Ready |
-| **Explainable Skill Engine** | `/api/skills/`, `/api/roles/` | Phase 4 | 📋 Contract Ready |
-| **What-If Simulator & Roadmap**| `/api/roadmap/` | Phase 4 | 📋 Contract Ready |
-| **Quizzes & Verification** | `/api/quizzes/` | Phase 5 | 📋 Contract Ready |
-| **Resume Parser & Study Plan**| `/api/resume/`, `/api/study-plan/` | Phase 5 | 📋 Contract Ready |
-| **Admin CRUD & Analytics** | `/api/admin/`, `/api/analytics/` | Phase 6 | 📋 Contract Ready |
-| **Gamification & Notifications**| `/api/notifications/`, `/api/readiness/` | Phase 7 | 📋 Contract Ready |
+| **Authentication & Session** | `/api/auth/` | Phase 2 | ✅ **Live / Active** |
+| **Student Profile & Skills** | `/api/student/` | Phase 3 | ✅ **Live / Active** |
+| **Opportunities & Eligibility** | `/api/opportunities/` | Phase 3 | ✅ **Live / Active** |
+| **Applications & Tracker** | `/api/applications/` | Phase 3 | ✅ **Live / Active** |
+| **Explainable Skill Engine** | `/api/skills/`, `/api/analysis/` | Phase 4 | ✅ **Live / Active** |
+| **What-If Simulator & Roadmap**| `/api/analysis/what-if`, `/api/roadmap/` | Phase 4 | ✅ **Live / Active** |
+| **Role Comparison** | `/api/analysis/role-comparison` | Phase 5 | ✅ **Live / Active** |
+| **Quizzes & Verification** | `/api/quizzes/` | Phase 5 | ✅ **Live / Active** |
+| **Resume Parser & Study Plan**| `/api/resume/`, `/api/study-plan/` | Phase 5 | ✅ **Live / Active** |
+| **Admin CRUD, Heatmap & Analytics**| `/api/admin/` | Phase 6 | ✅ **Live / Active** |
+| **Gamification, Autopsy, Card & Notifications**| `/api/student/`, `/api/applications/`, `/api/notifications/` | Phase 7 | ✅ **Live / Active** |
 
 ---
 
-## 3. Endpoints Detail
+## 3. Endpoints Reference
 
-### 3.1 System Health
-#### `GET /api/health`
-- **Auth:** None (Public)
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "message": "CSRF token issued.",
-  "data": {
-    "csrf_token": "IjRk..."
-  }
-}
-```
+### 3.1 System & Authentication
+- `GET /api/health` — Public health check.
+- `GET /api/auth/csrf` — Issue CSRF token.
+- `POST /api/auth/register` — Register student, create profile, establish session (`201 Created`).
+- `POST /api/auth/login` — Authenticate student or admin (`200 OK`).
+- `POST /api/auth/logout` — Clear session (`200 OK`).
+- `GET /api/auth/me` — Return active session user & student profile (`200 OK` / `401`).
 
----
+### 3.2 Student Profile, Skills, Gamification & Readiness Card (`/api/student`)
+- `GET /api/student/profile` — Full profile, recalculated `profile_completed_pct`, and skills.
+- `PUT /api/student/profile` — Update `full_name`, `department`/`branch`, `graduation_year`, `cgpa`, `phone`, `bio`, `headline`, `projects` (list), `certifications` (list).
+- `GET /api/student/dashboard` — Aggregated KPIs, application status distribution, best-fit role, top matched opportunities, recent applications.
+- `GET /api/student/skills` — List student's skills.
+- `POST /api/student/skills` — Add or update skill (`skill_id` or `skill_name`, `proficiency_level` 1–5).
+- `DELETE /api/student/skills/<int:skill_id>` — Remove skill from profile.
+- `POST /api/student/resume/upload` (alias `/api/student/resume`) — Multipart PDF upload (`resume` field, `.pdf` only, max 16 MB), local PyPDF2 extraction & skill detection.
+- `GET /api/student/gamification` — XP points, level, streak, earned badges, and `xp_log`.
+- `GET /api/student/readiness-card` — Verified skills, best-fit role, readiness score, and `verification_hash` for QR generation.
 
-### `POST /api/v1/auth/register`
-Register a new **Student** account and establish a logged-in session (or return created user).  
-*(Admin accounts are seeded/provisioned by backend CLI and cannot be self-registered.)*
+### 3.3 Skills Catalog (`/api/skills`)
+- `GET /api/skills` — List all catalog skills (optional `?category=`).
+- `GET /api/skills/<int:skill_id>` — Skill details, prerequisites, and learning resources.
+- `POST /api/skills` — *(Admin only)* Add a new skill to the catalog.
+- `PUT /api/skills/<int:skill_id>` — *(Admin only)* Update an existing skill.
+- `DELETE /api/skills/<int:skill_id>` — *(Admin only)* Delete a skill.
 
-- **Auth:** Public
-- **Request Body:**
-```json
-{
-  "full_name": "Aarav Sharma",
-  "email": "aarav.sharma@college.edu",
-  "roll_number": "22CS104",
-  "branch": "Computer Science",
-  "graduation_year": 2027,
-  "cgpa": 8.45,
-  "password": "StrongPassword@123"
-}
-```
-- **Validation Rules:**
-  - `full_name`: required, 2–100 chars
-  - `email`: required, valid email, unique
-  - `roll_number`: required, 2–30 chars
-  - `branch`: required, non-empty string
-  - `graduation_year`: required integer (e.g., 2024–2032)
-  - `cgpa`: optional or float between `0.0` and `10.0`
-  - `password`: required, min 8 chars
-  "status": "healthy",
-  "service": "PlacePath Backend API",
-  "version": "1.0.0"
-}
-```
+### 3.4 Opportunities & Applications (`/api/opportunities`, `/api/applications`)
+- `GET /api/opportunities` — Filter by `?search=`, `?type=placement|internship`, `?min_cgpa=`, `?status=open|closed`. Returns dynamic `student_match_score`, `is_eligible`, `eligibility_issues`, `already_applied`.
+- `GET /api/opportunities/<int:opp_id>` — Full criteria + explainable `student_match` breakdown.
+- `POST /api/opportunities/<int:opp_id>/apply` — *(Student only)* Validates deadline (`400`), duplicate (`409`), eligibility (`400`), persists skill-gap snapshot, awards +30 XP (`201 Created`).
+- `POST /api/opportunities` / `PUT /api/opportunities/<int:opp_id>` / `DELETE /api/opportunities/<int:opp_id>` — *(Admin only)* Opportunity CRUD.
+- `GET /api/applications` — Student's applications (or Admin filtered by `?opportunity_id=`, `?status=`).
+- `GET /api/applications/<int:app_id>` — Full details, timeline history, and stored snapshot.
+- `GET /api/applications/<int:app_id>/autopsy` — Explainable autopsy for rejected applications using application-time snapshot.
+- `PATCH /api/applications/<int:app_id>/status` — *(Admin only)* Update status (`Applied`, `Under Review`, `Shortlisted`, `Interview Scheduled`, `Selected`, `Rejected`), append history, notify student.
 
----
+### 3.5 Explainable Skill Engine, Simulator, Role Comparison & Roadmap (`/api/analysis`, `/api/roadmap`)
+- `GET /api/analysis/opportunity/<int:opp_id>` — Full per-skill credit, weight, classification, priority, and audit-trailed reasons.
+- `POST /api/analysis/what-if` — Accepts `{ "opportunity_id"?, "simulated_skills": [{"skill_name"|"skill_id", "proficiency_level", "is_verified"}] }`. Returns `baseline_readiness`, `simulated_readiness`, `readiness_delta`, `newly_eligible_opportunities`, and `explanation`.
+- `GET /api/analysis/role-comparison` (also `POST`) — Evaluates readiness across all job roles, ranks them, returns `best_fit_role`, `recommendation_reason`, and `radar_chart` data.
+- `GET /api/roadmap` — Topological prerequisite-sorted learning roadmap for the student's Best-Fit role gaps.
+- `GET /api/roadmap/<int:opp_id>` — Topological learning roadmap for a specific opportunity's gaps.
 
-### 3.2 Authentication (`/api/auth`)
+### 3.6 Quizzes, Resume Parser & Study Plan (`/api/quizzes`, `/api/resume`, `/api/study-plan`)
+- `GET /api/quizzes/skills` — List skills with verification quizzes and student's pass/verified status.
+- `GET /api/quizzes/<int:skill_id>` — Fetch MCQs without answers.
+- `POST /api/quizzes/<int:skill_id>/submit` — Grade `{ "answers": { "<q_id>": "A" } }`. Pass >= 70% verifies skill and awards +100 XP.
+- `POST /api/resume/parse` — Parse raw resume text and detect skills, email, phone, CGPA.
+- `POST /api/resume/confirm-skills` — Merge student-confirmed skills (`[{ "skill_id", "proficiency_level" }]`) into profile.
+- `GET /api/study-plan` & `POST /api/study-plan/generate` — Generate prerequisite-aware weekly study schedule for `{ "weeks": 6, "hours_per_week": 10 }`.
 
-#### `POST /api/auth/register`
-- **Auth:** None (Public)
-- **Request Body:**
-```json
-{
-  "email": "student@placepath.edu",
-  "password": "Password@123",
-  "role": "student",
-  "full_name": "Aarav Sharma",
-  "roll_number": "21CSE001",
-  "department": "CSE",
-  "graduation_year": 2025,
-  "cgpa": 8.85
-}
-```
-- **Response `201 Created`:**
-```json
-{
-  "success": true,
-  "message": "Registration successful.",
-  "data": {
-    "user": {
-      "id": 12,
-      "full_name": "Aarav Sharma",
-      "email": "aarav.sharma@college.edu",
-      "role": "student"
-    },
-    "redirect_to": "/student/dashboard"
-  }
-}
-```
-- **Errors:** `409 CONFLICT` (email/roll already exists), `422 VALIDATION_ERROR`.
-
----
-
-### `POST /api/v1/auth/login`
-Authenticate a Student or Admin / Placement Officer via Flask session.
-
-- **Auth:** Public
-- **Request Body:**
-```json
-{
-  "email": "aarav.sharma@college.edu",
-  "password": "StrongPassword@123",
-  "remember_me": true
-}
-```
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "message": "Login successful.",
-  "data": {
-    "user": {
-      "id": 12,
-      "full_name": "Aarav Sharma",
-      "email": "aarav.sharma@college.edu",
-      "role": "student"
-    },
-    "redirect_to": "/student/dashboard"
-  }
-}
-```
-*(For `role: "admin"`, `redirect_to` is `"/admin/dashboard"`.)*
-- **Errors:** `401 UNAUTHORIZED` (`Invalid email or password`), `422 VALIDATION_ERROR`.
-
----
-
-### `POST /api/v1/auth/logout`
-Clear the active Flask session.
-
-- **Auth:** Authenticated (`student` or `admin`)
-- **Request Body:** `{}`
-  "data": {
-    "user_id": 2,
-    "email": "student@placepath.edu",
-    "role": "student",
-    "student_id": 1,
-    "full_name": "Aarav Sharma"
-  },
-  "message": "Registration successful. Please log in."
-}
-```
-- **Errors:** `400 Bad Request` (Email already registered, validation errors).
-
-#### `POST /api/auth/login`
-- **Auth:** None (Public)
-- **Request Body:**
-```json
-{
-  "email": "student@placepath.edu",
-  "password": "Password@123"
-}
-```
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "data": {
-    "user_id": 2,
-    "email": "student@placepath.edu",
-    "role": "student",
-    "full_name": "Aarav Sharma",
-    "profile_id": 1
-  },
-  "message": "Login successful"
-}
-```
-- **Errors:** `401 Unauthorized` (Invalid credentials).
-
-#### `POST /api/auth/logout`
-- **Auth:** Session cookie required
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "message": "Logged out successfully"
-}
-```
-
-#### `GET /api/auth/me`
-- **Auth:** Session cookie required
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "data": {
-    "user_id": 2,
-    "email": "student@placepath.edu",
-    "role": "student",
-    "is_active": true,
-    "profile": {
-      "full_name": "Aarav Sharma",
-      "roll_number": "21CSE001",
-      "department": "CSE",
-      "graduation_year": 2025,
-      "cgpa": 8.85
-    }
-  }
-}
-```
-- **Errors:** `401 Unauthorized` if not logged in.
-
----
-
-### 3.3 Student Profile & Skills (`/api/student`)
-
-#### `GET /api/student/profile`
-- **Auth:** `student` role
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "full_name": "Aarav Sharma",
-    "roll_number": "21CSE001",
-    "department": "CSE",
-    "graduation_year": 2025,
-    "cgpa": 8.85,
-    "headline": "Aspiring Full Stack & Cloud Developer",
-    "bio": "Final year CSE undergrad...",
-    "profile_completed_pct": 85.0,
-    "xp_points": 250,
-    "current_streak": 3,
-    "level": 2,
-    "skills": [
-      {
-        "skill_id": 1,
-        "skill_name": "Python",
-        "category": "Programming",
-        "proficiency_level": 4,
-        "is_verified": true,
-        "source": "quiz_verified"
-      }
-    ]
-  }
-}
-```
-
-#### `PUT /api/student/profile`
-- **Auth:** `student` role
-- **Request Body:**
-```json
-{
-  "headline": "Full Stack Engineer | React & Python",
-  "bio": "Updated bio text",
-  "phone": "+91 9876543210"
-}
-```
-
-#### `POST /api/student/skills`
-- **Auth:** `student` role
-- **Request Body:**
-```json
-{
-  "skill_id": 7,
-  "proficiency_level": 3
-}
-```
-- **Response `201 Created`:**
-```json
-{
-  "success": true,
-  "data": {
-    "student_id": 1,
-    "skill_id": 7,
-    "skill_name": "React",
-    "proficiency_level": 3,
-    "is_verified": false,
-    "source": "self_reported"
-  },
-  "message": "Skill added successfully"
-}
-```
-
----
-
-### 3.4 Explainable Skill-Gap Engine & What-If Simulator
-
-#### Exact Formula Specification
-- $\text{credit} = \min\left(\frac{\text{student\_level}}{\text{required\_level}}, 1.0\right) \times (1.0 \text{ if verified else } 0.8)$
-- $\text{readiness} = \left(\frac{\sum (\text{weight} \times \text{credit})}{\sum \text{weight}}\right) \times 100$
-- **Classification:**
-  - $\text{Acquired}$: $\text{credit} \ge 0.9$
-  - $\text{Partially matched}$: $0 < \text{credit} < 0.9$
-  - $\text{Missing}$: $\text{credit} == 0$
-- $\text{priority} = \text{weight} \times (1 - \text{credit}) \times \text{importance\_multiplier}$  
-  Where multipliers are: `Critical: 3.0`, `Important: 2.0`, `Nice-to-have: 1.0`.
-
-#### `GET /api/skills/gap/opportunity/<int:id>`
-- **Auth:** `student` role
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "data": {
-    "opportunity_id": 1,
-    "opportunity_title": "Software Development Engineer - I (Full Stack)",
-    "readiness_percentage": 88.5,
-    "status": "Ready",
-    "skills_breakdown": [
-      {
-        "skill_name": "Python",
-        "required_level": 3,
-        "student_level": 4,
-        "is_verified": true,
-        "credit": 1.0,
-        "weight": 2.0,
-        "weighted_contribution": 2.0,
-        "classification": "Acquired",
-        "priority": 0.0,
-        "reason": "Exceeds required level 3 with verified quiz status. Full points awarded."
-      },
-      {
-        "skill_name": "Docker",
-        "required_level": 2,
-        "student_level": 0,
-        "is_verified": false,
-        "credit": 0.0,
-        "weight": 1.0,
-        "weighted_contribution": 0.0,
-        "classification": "Missing",
-        "priority": 1.0,
-        "reason": "Skill missing from profile. Requires elementary level 2."
-      }
-    ]
-  }
-}
-```
-
-#### `POST /api/roadmap/simulate` (What-If Simulator)
-- **Auth:** `student` role
-- **Request Body:**
-```json
-{
-  "opportunity_id": 1,
-  "simulated_skills": [
-    { "skill_id": 16, "proficiency_level": 3, "is_verified": true }
-  ]
-}
-```
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "message": "Logged out successfully.",
-  "data": null
-}
-```
-
----
-
-### `GET /api/v1/auth/me`
-Return the currently authenticated user's identity and basic summary for session validation and navbar rendering.
-
-- **Auth:** Authenticated (`student` or `admin`)
-  "data": {
-    "current_readiness": 88.5,
-    "simulated_readiness": 96.0,
-    "readiness_delta": 7.5,
-    "newly_eligible_opportunities": [
-      { "id": 5, "title": "Cloud & DevOps Intern", "company": "CloudScale Global" }
-    ],
-    "explanation": "Adding verified Docker at level 3 closes your Critical gap and raises readiness by 7.5%."
-  }
-}
-```
-
----
-
-### 3.5 Opportunities & Application Tracker (`/api/opportunities`, `/api/applications`)
-
-#### `GET /api/opportunities`
-- **Auth:** Authenticated user
-- **Query Params:** `?type=placement&search=software&min_cgpa=7.5&status=open`
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "title": "Software Development Engineer - I (Full Stack)",
-      "company_name": "RazorTech Solutions",
-      "type": "placement",
-      "location": "Bengaluru (Hybrid)",
-      "stipend_or_salary": "14.5 LPA",
-      "min_cgpa": 7.5,
-      "allowed_branches": ["CSE", "IT", "ECE"],
-      "graduation_years": [2025],
-      "application_deadline": "2026-12-23T03:33:23.000000Z",
-      "status": "open",
-      "student_readiness": 92.5
-    }
-  ]
-}
-```
-
-#### `POST /api/opportunities/<int:id>/apply`
-- **Auth:** `student` role
-- **Response `201 Created`:**
-```json
-{
-  "success": true,
-  "data": {
-    "application_id": 1,
-    "opportunity_id": 1,
-    "status": "Applied",
-    "match_score_at_apply": 92.5,
-    "applied_at": "2026-11-28T09:00:00Z"
-  },
-  "message": "Application submitted successfully."
-}
-```
-- **Errors:**
-  - `400 Bad Request`: Deadline passed, CGPA criteria not met, or student department not eligible.
-  - `409 Conflict`: Application already submitted for this opportunity.
-
-#### `GET /api/applications/<int:id>/autopsy` (Application Autopsy)
-- **Auth:** `student` or `admin`
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "message": "Authenticated user fetched.",
-  "data": {
-    "user": {
-      "id": 12,
-      "full_name": "Aarav Sharma",
-      "email": "aarav.sharma@college.edu",
-      "role": "student",
-      "unread_notifications": 3
-    }
-  }
-}
-```
-- **Errors:** `401 UNAUTHORIZED` when session is missing or expired.
-
----
-
-## 3. Planned Contracts for Upcoming Phases (To Be Detailed Per Phase)
-
-- **Phase 2:** `/student/dashboard`, `/student/profile`, `/student/skills`
-- **Phase 3:** `/opportunities`, `/opportunities/<id>`, `/opportunities/<id>/apply`, `/applications`
-- **Phase 4:** `/analysis/opportunity/<id>`, `/analysis/role/<id>`, `/analysis/what-if`
-- **Phase 5:** `/analysis/role-comparison`, `/roadmap`, `/quizzes`, `/student/resume`, `/study-plan`
-- **Phase 6:** `/admin/dashboard`, `/admin/opportunities`, `/admin/roles`, `/admin/skills`, `/admin/resources`, `/admin/quizzes`, `/admin/students`, `/admin/opportunities/<id>/applicants`, `/admin/analytics/heatmap`, `/admin/analytics/placements`
-- **Phase 7:** `/student/gamification`, `/notifications`, `/student/readiness-card`
-  "data": {
-    "application_id": 6,
-    "status": "Rejected",
-    "match_score_at_apply": 48.5,
-    "snapshot": {
-      "missing_skills": [
-        { "skill_name": "Computer Networks", "required_level": 3, "importance": "Critical" }
-      ],
-      "reasons": [
-        "Missing Critical Skill: Computer Networks (Target Level 3). Blocked from systems networking round."
-      ],
-      "recommended_study_hours": 35.0
-    }
-  }
-}
-```
-
----
-
-### 3.6 Admin APIs (`/api/admin`, `/api/analytics`)
-
-#### `GET /api/analytics/metrics`
-- **Auth:** `admin` role
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "data": {
-    "total_students": 8,
-    "total_opportunities": 12,
-    "total_applications": 6,
-    "placed_students_count": 1,
-    "placement_rate_pct": 12.5,
-    "status_distribution": {
-      "Applied": 1,
-      "Under Review": 1,
-      "Shortlisted": 1,
-      "Interview Scheduled": 1,
-      "Selected": 1,
-      "Rejected": 1
-    }
-  }
-}
-```
-
-#### `GET /api/analytics/cohort-heatmap`
-- **Auth:** `admin` role
-- **Response `200 OK`:**
-```json
-{
-  "success": true,
-  "data": {
-    "departments": ["CSE", "IT", "ECE"],
-    "skills": ["Docker", "Kubernetes", "AWS", "Machine Learning", "React"],
-    "heatmap_matrix": [
-      {
-        "skill": "Docker",
-        "CSE_deficit_pct": 75.0,
-        "IT_deficit_pct": 100.0,
-        "ECE_deficit_pct": 50.0
-      }
-    ]
-  }
-}
-```
+### 3.7 Admin Analytics, Heatmap & Notifications (`/api/admin`, `/api/notifications`)
+- `GET /api/admin/dashboard` (aliases `/api/admin/analytics/metrics`, `/api/admin/analytics/placements`) — Registered students, applications, placement rate, status distribution, top hiring companies, and demanded skills.
+- `GET /api/admin/analytics/heatmap` — Branch-wise (`CSE`, `IT`, `ECE`) skill deficit percentage matrix.
+- `GET /api/admin/opportunities/<int:opp_id>/applicants` — Ranked applicants sorted by `match_score_at_apply` and `cgpa`.
+- `GET /api/admin/export/applicants.csv` — Downloadable CSV export of applicants and readiness scores.
+- `GET /api/admin/students` & `PATCH /api/admin/students/<int:student_id>/status` — List students and toggle active status.
+- `GET/POST /api/admin/roles` & `PUT/DELETE /api/admin/roles/<int:role_id>` — Job role CRUD.
+- `POST /api/admin/roles/<int:role_id>/skills` & `DELETE /api/admin/roles/<int:role_id>/skills/<int:skill_id>` — Role-required skill management.
+- `GET/POST /api/admin/skills/<int:skill_id>/prerequisites` & `DELETE /api/admin/skills/<int:skill_id>/prerequisites/<int:prereq_id>` — Skill prerequisite DAG management.
+- `GET/POST /api/admin/resources` & `DELETE /api/admin/resources/<int:resource_id>` — Learning resource CRUD.
+- `GET/POST /api/admin/quizzes/questions` & `DELETE /api/admin/quizzes/questions/<int:question_id>` — Quiz MCQ management.
+- `GET /api/notifications` — List notifications and `unread_count`.
+- `PATCH /api/notifications/<int:notif_id>/read` — Mark notification as read.
+- `PATCH /api/notifications/mark-all-read` — Mark all notifications as read.

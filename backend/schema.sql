@@ -33,6 +33,8 @@ CREATE TABLE `student_profiles` (
     `phone` VARCHAR(20) DEFAULT NULL,
     `bio` TEXT DEFAULT NULL,
     `headline` VARCHAR(255) DEFAULT NULL,
+    `projects` LONGTEXT DEFAULT NULL,
+    `certifications` LONGTEXT DEFAULT NULL,
     `resume_filename` VARCHAR(255) DEFAULT NULL,
     `profile_completed_pct` FLOAT NOT NULL DEFAULT 0.0,
     `xp_points` INT NOT NULL DEFAULT 0,

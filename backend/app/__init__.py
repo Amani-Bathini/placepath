@@ -12,7 +12,7 @@ FRONTEND_STATIC = PROJECT_ROOT / "frontend" / "static"
 
 
 def create_app(config_name=None):
-    """Flask Application Factory with integrated Frontend templates & static assets."""
+    """Flask Application Factory with full blueprint registrations and dual /api & /api/v1 routing."""
     if config_name is None:
         config_name = os.environ.get("FLASK_ENV", "development")
 
@@ -36,24 +36,38 @@ def create_app(config_name=None):
     def inject_csrf_token():
         return dict(csrf_token=generate_csrf)
 
-    # Register Blueprints
+    # Import Blueprints
     from app.blueprints.auth import auth_bp
     from app.blueprints.student import student_bp
-    from app.blueprints.admin import admin_bp
-    from app.blueprints.skills import skills_bp
     from app.blueprints.opportunities import opportunities_bp
+    from app.blueprints.applications import applications_bp
+    from app.blueprints.analysis import analysis_bp
+    from app.blueprints.roadmap import roadmap_bp
     from app.blueprints.quiz import quiz_bp
-    from app.blueprints.api import api_bp
+    from app.blueprints.resume import resume_bp
+    from app.blueprints.study_plan import study_plan_bp
+    from app.blueprints.admin import admin_bp
+    from app.blueprints.notifications import notifications_bp
+    from app.blueprints.skills import skills_bp
 
-    # Register Blueprints under both /api and /api/v1
-    app.register_blueprint(auth_bp, url_prefix="/api/auth")
-    app.register_blueprint(auth_bp, url_prefix="/api/v1/auth", name="auth_v1")
-    app.register_blueprint(student_bp)
-    app.register_blueprint(admin_bp)
-    app.register_blueprint(skills_bp)
-    app.register_blueprint(opportunities_bp)
-    app.register_blueprint(quiz_bp)
-    app.register_blueprint(api_bp)
+    # Helper to register blueprint under both /api and /api/v1 prefixes
+    def register_dual_blueprint(blueprint, prefix):
+        app.register_blueprint(blueprint, url_prefix=f"/api{prefix}")
+        clean_name = blueprint.name.replace("_bp", "")
+        app.register_blueprint(blueprint, url_prefix=f"/api/v1{prefix}", name=f"{clean_name}_v1")
+
+    register_dual_blueprint(auth_bp, "/auth")
+    register_dual_blueprint(student_bp, "/student")
+    register_dual_blueprint(opportunities_bp, "/opportunities")
+    register_dual_blueprint(applications_bp, "/applications")
+    register_dual_blueprint(analysis_bp, "/analysis")
+    register_dual_blueprint(roadmap_bp, "/roadmap")
+    register_dual_blueprint(quiz_bp, "/quizzes")
+    register_dual_blueprint(resume_bp, "/resume")
+    register_dual_blueprint(study_plan_bp, "/study-plan")
+    register_dual_blueprint(admin_bp, "/admin")
+    register_dual_blueprint(notifications_bp, "/notifications")
+    register_dual_blueprint(skills_bp, "/skills")
 
     # Frontend Page Rendering Routes
     @app.route("/", methods=["GET"])
@@ -69,22 +83,24 @@ def create_app(config_name=None):
         return render_template("auth/register.html")
 
     @app.route("/student/dashboard", methods=["GET"])
-    @app.route("/admin/dashboard", methods=["GET"])
-    @app.route("/app", methods=["GET"])
-    def app_shell():
+    def student_dashboard_page():
+        template_path = FRONTEND_TEMPLATES / "student" / "dashboard.html"
+        if template_path.exists():
+            return render_template("student/dashboard.html")
         return render_template("base.html")
 
-    # CSRF Token API Endpoint (expected by frontend/static/js/api.js)
-    @app.route("/api/auth/csrf", methods=["GET"])
-    @app.route("/api/v1/auth/csrf", methods=["GET"])
-    def get_csrf_token():
-        return jsonify({
-            "success": True,
-            "data": {
-                "csrf_token": generate_csrf()
-            },
-            "message": "CSRF token generated"
-        }), 200
+    @app.route("/student/profile", methods=["GET"])
+    def student_profile_page():
+        template_path = FRONTEND_TEMPLATES / "student" / "profile.html"
+        if template_path.exists():
+            return render_template("student/profile.html")
+        return render_template("base.html")
+
+    @app.route("/student/<path:subpath>", methods=["GET"])
+    @app.route("/admin/<path:subpath>", methods=["GET"])
+    @app.route("/app", methods=["GET"])
+    def app_shell(subpath=None):
+        return render_template("base.html")
 
     # System Health Check endpoint
     @app.route("/api/health", methods=["GET"])

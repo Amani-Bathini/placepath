@@ -1,3 +1,3 @@
-from flask import Blueprint
+from app.blueprints.opportunities.routes import opportunities_bp
 
-opportunities_bp = Blueprint("opportunities", __name__, url_prefix="/api/opportunities")
+__all__ = ["opportunities_bp"]

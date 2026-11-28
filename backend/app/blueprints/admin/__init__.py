@@ -1,3 +1,3 @@
-from flask import Blueprint
+from app.blueprints.admin.routes import admin_bp
 
-admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
+__all__ = ["admin_bp"]

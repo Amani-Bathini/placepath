@@ -1,3 +1,3 @@
-from flask import Blueprint
+from app.blueprints.student.routes import student_bp
 
-student_bp = Blueprint("student", __name__, url_prefix="/api/student")
+__all__ = ["student_bp"]

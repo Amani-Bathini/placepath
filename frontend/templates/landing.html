@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlacePath — Smart Placement Portal &amp; Explainable Skill-Gap Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/responsive.css" />
+</head>
+<body>
+  <!-- Public Navigation -->
+  <nav class="navbar navbar-expand-lg pp-public-nav py-3">
+    <div class="container">
+      <a class="navbar-brand pp-brand" href="#" data-route="LANDING">
+        <span class="pp-brand-icon"><i class="bi bi-compass-fill"></i></span>
+        <span>Place<span class="text-gradient">Path</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button type="button" class="btn btn-pp-icon" data-action="toggle-theme" aria-label="Toggle Light/Dark Mode">
+          <i data-theme-icon class="bi bi-sun-fill"></i>
+        </button>
+        <a href="#" data-route="LOGIN" class="btn btn-pp-outline btn-sm d-none d-sm-inline-flex">Sign In</a>
+        <a href="#" data-route="REGISTER" class="btn btn-pp-primary btn-sm">Get Started</a>
+        <button class="navbar-toggler border-0 text-secondary ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbarMenu" aria-controls="publicNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2 mt-3 mt-lg-0" id="publicNavbarMenu">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link text-secondary-pp fw-medium" href="#features">Platform</a></li>
+          <li class="nav-item"><a class="nav-link text-secondary-pp fw-medium" href="#explainable-engine">Skill-Gap Engine</a></li>
+          <li class="nav-item"><a class="nav-link text-secondary-pp fw-medium" href="#roles">For Students &amp; Officers</a></li>
+          <li class="nav-item d-sm-none"><a class="nav-link text-secondary-pp fw-medium" href="#" data-route="LOGIN">Sign In</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pp-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="pp-badge pp-badge-purple mb-3">
+            <i class="bi bi-stars"></i> Transparent Placement Intelligence
+          </span>
+          <h1 class="pp-hero-title mb-3">
+            Know Exactly Why You Fit a Role — And <span class="text-gradient">How to Bridge Every Skill Gap.</span>
+          </h1>
+          <p class="lead text-secondary-pp mb-4">
+            PlacePath unifies campus placement drives, resume skill parsing, verified proficiency quizzes,
+            personalized study plans, and an explainable readiness engine built for students and placement cells.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#" data-route="REGISTER" class="btn btn-pp-primary btn-lg px-4">
+              Create Student Account <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a href="#explainable-engine" class="btn btn-pp-outline btn-lg px-4">
+              Explore Readiness Formula
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 pt-2 text-secondary-pp small">
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i> Auditable per-skill scoring</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i> Interactive What-If simulator</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i> Cohort analytics &amp; ranking</span>
+          </div>
+        </div>
+
+        <!-- Illustrative Engine Architecture Card -->
+        <div class="col-lg-6">
+          <div class="pp-card-glass p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <div class="small text-muted-pp text-uppercase fw-semibold">Explainable Engine Preview</div>
+                <div class="fw-semibold">Weighted Readiness Breakdown</div>
+              </div>
+              <span class="pp-badge pp-badge-blue">Deterministic Formula</span>
+            </div>
+
+            <div class="pp-formula-pill mb-3">
+              ORS = 0.75 × SkillReadiness + 0.15 × AcademicFit + 0.10 × VerificationRatio
+            </div>
+
+            <div class="d-flex flex-column gap-3 mb-3">
+              <div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span><i class="bi bi-patch-check-fill text-success me-1"></i> Quiz-Verified Skill Credit</span>
+                  <span class="text-secondary-pp">0.70·Quiz + 0.20·Self + Resume</span>
+                </div>
+                <div class="pp-progress"><div class="pp-progress-bar" style="width: 88%;"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span><i class="bi bi-shield-exclamation text-warning me-1"></i> Unverified Self-Report Cap</span>
+                  <span class="text-secondary-pp">Max 75 pts until quiz passed</span>
+                </div>
+                <div class="pp-progress"><div class="pp-progress-bar" style="width: 65%;"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span><i class="bi bi-sliders2 text-info me-1"></i> What-If Simulation Delta</span>
+                  <span class="text-secondary-pp">Instant backend recalculation</span>
+                </div>
+                <div class="pp-progress"><div class="pp-progress-bar" style="width: 94%;"></div></div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between pt-2 border-top" style="border-color: var(--pp-border-subtle) !important;">
+              <span class="small text-secondary-pp">Every score links to exact missing skills &amp; learning steps</span>
+              <a href="#" data-route="LOGIN" class="small fw-semibold">Sign In <i class="bi bi-chevron-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section id="features" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+        <span class="pp-badge pp-badge-blue mb-2">End-to-End Platform</span>
+        <h2 class="h2 fw-bold mb-2">Built Like a Modern Career &amp; Placement Operating System</h2>
+        <p class="text-secondary-pp">
+          No opaque scores or disconnected spreadsheets. Every module connects to one unified skill graph.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="pp-card pp-card-hover p-4 h-100">
+            <div class="pp-feature-icon"><i class="bi bi-bullseye"></i></div>
+            <h3 class="h5 fw-semibold mb-2">Explainable Skill-Gap Engine</h3>
+            <p class="small text-secondary-pp mb-0">
+              See acquired, partially matched, and missing skills with required vs current proficiency, verification status, and weighted point contribution.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="pp-card pp-card-hover p-4 h-100">
+            <div class="pp-feature-icon"><i class="bi bi-sliders2-vertical"></i></div>
+            <h3 class="h5 fw-semibold mb-2">What-If Readiness Simulator</h3>
+            <p class="small text-secondary-pp mb-0">
+              Test hypothetical skill upgrades before investing study hours and see newly unlocked placement and internship drives immediately.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="pp-card pp-card-hover p-4 h-100">
+            <div class="pp-feature-icon"><i class="bi bi-signpost-split-fill"></i></div>
+            <h3 class="h5 fw-semibold mb-2">Roadmap &amp; Weekly Study Plan</h3>
+            <p class="small text-secondary-pp mb-0">
+              Automatically sequences prerequisites, curated resources, and realistic week-by-week schedules tailored to your available hours.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="pp-card pp-card-hover p-4 h-100">
+            <div class="pp-feature-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+            <h3 class="h5 fw-semibold mb-2">Resume Parser &amp; Skill Quizzes</h3>
+            <p class="small text-secondary-pp mb-0">
+              Extract candidate skills from PDF resumes, confirm detections, and pass skill verification quizzes to unlock verified badges and XP.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="pp-card pp-card-hover p-4 h-100">
+            <div class="pp-feature-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <h3 class="h5 fw-semibold mb-2">Role Comparison &amp; Best-Fit</h3>
+            <p class="small text-secondary-pp mb-0">
+              Compare multiple engineering and analytics career tracks side-by-side with multi-axis radar charts and top blocker callouts.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="pp-card pp-card-hover p-4 h-100">
+            <div class="pp-feature-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+            <h3 class="h5 fw-semibold mb-2">Cohort Heatmaps &amp; Ranking</h3>
+            <p class="small text-secondary-pp mb-0">
+              Placement officers get ranked applicant shortlists, cohort skill-gap heatmaps, and live conversion analytics across drives.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explainable Engine Deep-Dive -->
+  <section id="explainable-engine" class="py-5" style="background-color: var(--pp-bg-elevated); border-top: 1px solid var(--pp-border-subtle); border-bottom: 1px solid var(--pp-border-subtle);">
+    <div class="container py-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <span class="pp-badge pp-badge-purple mb-2">Why Explainability Matters</span>
+          <h2 class="h3 fw-bold mb-3">Auditable Formulas, Zero Black-Box Magic</h2>
+          <p class="text-secondary-pp mb-3">
+            Every readiness score on PlacePath is calculated server-side from documented weights, verified quiz scores,
+            resume evidence, and academic eligibility rules.
+          </p>
+          <a href="#" data-route="REGISTER" class="btn btn-pp-primary">
+            Launch Your Assessment
+          </a>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="pp-card p-3 h-100">
+                <div class="small fw-semibold text-gradient mb-1">1. Evidence-Weighted Proficiency</div>
+                <p class="small text-secondary-pp mb-0">
+                  Passed skill quizzes carry 70% weight; unverified self-reports are capped so verified skills always stand out.
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="pp-card p-3 h-100">
+                <div class="small fw-semibold text-gradient mb-1">2. Role-Weighted Importance</div>
+                <p class="small text-secondary-pp mb-0">
+                  Core required skills carry higher weights than secondary tools, highlighting high-impact gaps first.
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="pp-card p-3 h-100">
+                <div class="small fw-semibold text-gradient mb-1">3. Hard + Soft Eligibility</div>
+                <p class="small text-secondary-pp mb-0">
+                  CGPA, branch, and backlog rules are checked transparently alongside skill match percentages.
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="pp-card p-3 h-100">
+                <div class="small fw-semibold text-gradient mb-1">4. Shareable Readiness Card</div>
+                <p class="small text-secondary-pp mb-0">
+                  Export a print-ready, QR-linked Readiness Card summarizing verified skills and best-fit roles.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role Workflows -->
+  <section id="roles" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="h3 fw-bold mb-2">Tailored Workspaces for Both Roles</h2>
+        <p class="text-secondary-pp mb-4">Switch tabs to inspect student and placement officer capabilities.</p>
+
+        <ul class="nav nav-pills justify-content-center gap-2" id="rolePreviewTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="btn btn-pp-primary btn-sm active" id="student-tab" data-bs-toggle="pill" data-bs-target="#student-pane" type="button" role="tab">
+              <i class="bi bi-mortarboard-fill me-1"></i> For Students
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="btn btn-pp-outline btn-sm" id="admin-tab" data-bs-toggle="pill" data-bs-target="#admin-pane" type="button" role="tab">
+              <i class="bi bi-building-check me-1"></i> For Placement Officers
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content mx-auto" style="max-width: 900px;">
+        <div class="tab-pane fade show active" id="student-pane" role="tabpanel">
+          <div class="pp-card p-4">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-8">
+                <h3 class="h5 fw-bold mb-2">Student Career Command Center</h3>
+                <p class="small text-secondary-pp mb-3">
+                  Track profile completion, parse resumes, run skill-gap &amp; what-if simulations, verify skills via quizzes,
+                  follow generated roadmaps &amp; study plans, earn XP badges, and monitor application timelines.
+                </p>
+                <a href="#" data-route="REGISTER" class="btn btn-pp-primary btn-sm">Register as Student</a>
+              </div>
+              <div class="col-md-4">
+                <ul class="list-unstyled small text-secondary-pp d-flex flex-column gap-2 mb-0">
+                  <li><i class="bi bi-check2 text-success me-2"></i>Live opportunity eligibility</li>
+                  <li><i class="bi bi-check2 text-success me-2"></i>What-if readiness simulator</li>
+                  <li><i class="bi bi-check2 text-success me-2"></i>Weekly study schedule</li>
+                  <li><i class="bi bi-check2 text-success me-2"></i>QR Readiness Card</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="admin-pane" role="tabpanel">
+          <div class="pp-card p-4">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-8">
+                <h3 class="h5 fw-bold mb-2">Placement Officer Analytics &amp; Operations</h3>
+                <p class="small text-secondary-pp mb-3">
+                  Publish drives with weighted skill requirements, rank applicants with transparent scores,
+                  identify branch-level skill deficits via cohort heatmaps, and manage roles, quizzes, and resources.
+                </p>
+                <a href="#" data-route="LOGIN" class="btn btn-pp-outline btn-sm">Officer Sign In</a>
+              </div>
+              <div class="col-md-4">
+                <ul class="list-unstyled small text-secondary-pp d-flex flex-column gap-2 mb-0">
+                  <li><i class="bi bi-check2 text-info me-2"></i>Ranked applicant shortlists</li>
+                  <li><i class="bi bi-check2 text-info me-2"></i>Cohort skill-gap heatmap</li>
+                  <li><i class="bi bi-check2 text-info me-2"></i>Drive &amp; status management</li>
+                  <li><i class="bi bi-check2 text-info me-2"></i>Placement conversion charts</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pp-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="pp-brand-icon" style="width: 30px; height: 30px; font-size: 0.9rem;">
+          <i class="bi bi-compass-fill"></i>
+        </span>
+        <span class="fw-semibold">PlacePath</span>
+        <span class="small text-muted-pp ms-2">Smart Placement &amp; Explainable Skill-Gap Tracker</span>
+      </div>
+      <div class="d-flex gap-3 small">
+        <a href="#" data-route="LOGIN" class="text-secondary-pp">Sign In</a>
+        <a href="#" data-route="REGISTER" class="text-secondary-pp">Student Registration</a>
+        <a href="#explainable-engine" class="text-secondary-pp">Scoring Model</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/static/js/auth.js"></script>
+</body>
+</html>

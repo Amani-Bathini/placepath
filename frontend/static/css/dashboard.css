@@ -1,0 +1,181 @@
+/* ==========================================================================
+   PlacePath Dashboard Shell — Sidebar, Topbar & Workspace Layout
+   ========================================================================== */
+
+.pp-app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--pp-bg-base);
+}
+
+/* ---------- Sidebar ---------- */
+.pp-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  background-color: var(--pp-bg-elevated);
+  border-right: 1px solid var(--pp-border-subtle);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transition: transform 0.24s ease, width 0.2s ease;
+}
+
+.pp-sidebar-header {
+  height: 68px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pp-border-subtle);
+}
+
+.pp-sidebar-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.85rem;
+}
+
+.pp-nav-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pp-text-muted);
+  padding: 0.85rem 0.75rem 0.4rem;
+}
+
+.pp-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--pp-radius-sm);
+  color: var(--pp-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.pp-nav-link i {
+  font-size: 1.05rem;
+  width: 20px;
+  text-align: center;
+}
+
+.pp-nav-link:hover {
+  background-color: var(--pp-bg-surface-hover);
+  color: var(--pp-text-primary);
+}
+
+.pp-nav-link.active {
+  background: var(--pp-gradient-brand-soft);
+  color: var(--pp-text-primary);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  font-weight: 600;
+}
+
+.pp-nav-link.active i {
+  color: var(--pp-accent-purple);
+}
+
+.pp-sidebar-footer {
+  padding: 0.95rem 1rem;
+  border-top: 1px solid var(--pp-border-subtle);
+  background-color: rgba(148, 163, 184, 0.03);
+}
+
+/* ---------- Main Content & Topbar ---------- */
+.pp-main-wrapper {
+  flex: 1;
+  margin-left: 268px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pp-topbar {
+  height: 68px;
+  background-color: rgba(17, 25, 46, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--pp-border-subtle);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+[data-theme="light"] .pp-topbar {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.pp-content {
+  padding: 1.65rem 1.75rem 2.5rem;
+  flex: 1;
+}
+
+.pp-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pp-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.65rem 0.35rem 0.38rem;
+  border-radius: 999px;
+  background-color: var(--pp-bg-surface);
+  border: 1px solid var(--pp-border-subtle);
+  color: var(--pp-text-primary);
+  cursor: pointer;
+}
+
+.pp-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pp-gradient-brand);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pp-kpi-card {
+  padding: 1.2rem 1.3rem;
+}
+
+.pp-kpi-value {
+  font-family: var(--pp-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pp-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.65);
+  z-index: 1035;
+  display: none;
+}
+
+.pp-sidebar-backdrop.show {
+  display: block;
+}

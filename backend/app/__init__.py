@@ -1,5 +1,6 @@
 import os
-from flask import Flask, jsonify
+from pathlib import Path
+from flask import Flask, jsonify, render_template
 from app.config import config_by_name
 from app.extensions import db, csrf
 
@@ -9,7 +10,15 @@ def create_app(config_name=None):
     if config_name is None:
         config_name = os.environ.get("FLASK_ENV", "development")
 
-    app = Flask(__name__)
+    repo_root = Path(__file__).resolve().parents[2]
+    frontend_dir = repo_root / "frontend"
+
+    app = Flask(
+        __name__,
+        template_folder=str(frontend_dir / "templates"),
+        static_folder=str(frontend_dir / "static"),
+        static_url_path="/static",
+    )
     app.config.from_object(config_by_name.get(config_name, config_by_name["default"]))
 
     # Ensure uploads directory exists
@@ -104,5 +113,30 @@ def create_app(config_name=None):
             "service": "PlacePath Backend API",
             "version": "1.0.0",
         }), 200
+
+    # Frontend Page Routes (Combined Dev Server)
+    @app.route("/", methods=["GET"])
+    def landing_page():
+        return render_template("landing.html")
+
+    @app.route("/login", methods=["GET"])
+    def login_page():
+        return render_template("auth/login.html")
+
+    @app.route("/register", methods=["GET"])
+    def register_page():
+        return render_template("auth/register.html")
+
+    @app.route("/base", methods=["GET"])
+    def base_shell_page():
+        return render_template("base.html")
+
+    @app.route("/student/dashboard", methods=["GET"])
+    def student_dashboard_page():
+        return render_template("student/dashboard.html")
+
+    @app.route("/student/profile", methods=["GET"])
+    def student_profile_page():
+        return render_template("student/profile.html")
 
     return app

@@ -4,8 +4,6 @@
 **Single Source of Truth** for Frontend (Developer 1) and Backend (Developer 2).  
 All API endpoints follow strict REST conventions, explicit JSON envelopes, and standard HTTP response status codes.
 
----
-
 ## 1. General API Conventions
 
 ### Base URL
@@ -58,21 +56,20 @@ X-CSRFToken: <csrf-token-retrieved-from-meta-tag-or-cookie>
 | **Admin CRUD & Analytics** | `/api/admin/`, `/api/analytics/` | Phase 6 | 📋 Contract Ready |
 | **Gamification & Notifications**| `/api/notifications/`, `/api/readiness/` | Phase 7 | 📋 Contract Ready |
 
----
+
 
 ## 3. Endpoints Detail
 
 ### 3.1 System Health
 #### `GET /api/health`
 - **Auth:** None (Public)
-=======
 # PlacePath – API Contract (`API_CONTRACT.md`)
 
 > **Source of Truth** for Frontend ↔ Backend integration.  
 > Base URL (default local Flask): `/api/v1` (configurable in `frontend/static/js/config.js`).  
 > Neither developer should change endpoints, field names, or status codes here without updating this file and notifying the other developer.
 
----
+
 
 ## 1. Global Conventions
 
@@ -122,7 +119,7 @@ X-CSRFToken: <csrf-token-retrieved-from-meta-tag-or-cookie>
 | `422` | `VALIDATION_ERROR` | Field-level validation failed (`error.details` maps field name → error string) |
 | `500` | `INTERNAL_ERROR` | Unexpected server error |
 
----
+
 
 ## 2. Phase 1 Endpoints — Authentication & Session
 
@@ -130,7 +127,7 @@ X-CSRFToken: <csrf-token-retrieved-from-meta-tag-or-cookie>
 Fetch a fresh CSRF token when running decoupled or before mutating requests if no meta tag is present.
 
 - **Auth:** Public
->>>>>>> origin/frontend-dev
+
 - **Response `200 OK`:**
 ```json
 {
@@ -148,9 +145,7 @@ Fetch a fresh CSRF token when running decoupled or before mutating requests if n
 }
 ```
 
----
 
-<<<<<<< HEAD
 ### 3.2 Authentication (`/api/auth`)
 
 #### `POST /api/auth/register`
@@ -168,7 +163,6 @@ Fetch a fresh CSRF token when running decoupled or before mutating requests if n
   "cgpa": 8.85
 }
 ```
-
 ### `POST /api/v1/auth/register`
 Register a new **Student** account and establish a logged-in session (or return created user).  
 *(Admin accounts are seeded/provisioned by backend CLI and cannot be self-registered.)*
@@ -194,7 +188,7 @@ Register a new **Student** account and establish a logged-in session (or return 
   - `graduation_year`: required integer (e.g., 2024–2032)
   - `cgpa`: optional or float between `0.0` and `10.0`
   - `password`: required, min 8 chars
->>>>>>> origin/frontend-dev
+>>>>>>>>> Temporary merge branch 2
 - **Response `201 Created`:**
 ```json
 {
@@ -270,7 +264,7 @@ Register a new **Student** account and establish a logged-in session (or return 
 ```
 - **Errors:** `401 Unauthorized` if not logged in.
 
----
+
 
 ### 3.3 Student Profile & Skills (`/api/student`)
 
@@ -340,7 +334,7 @@ Register a new **Student** account and establish a logged-in session (or return 
     "source": "self_reported"
   },
   "message": "Skill added successfully"
-=======
+
   "message": "Registration successful.",
   "data": {
     "user": {
@@ -355,7 +349,7 @@ Register a new **Student** account and establish a logged-in session (or return 
 ```
 - **Errors:** `409 CONFLICT` (email/roll already exists), `422 VALIDATION_ERROR`.
 
----
+
 
 ### `POST /api/v1/auth/login`
 Authenticate a Student or Admin / Placement Officer via Flask session.
@@ -388,7 +382,7 @@ Authenticate a Student or Admin / Placement Officer via Flask session.
 *(For `role: "admin"`, `redirect_to` is `"/admin/dashboard"`.)*
 - **Errors:** `401 UNAUTHORIZED` (`Invalid email or password`), `422 VALIDATION_ERROR`.
 
----
+
 
 ### `POST /api/v1/auth/logout`
 Clear the active Flask session.
@@ -405,7 +399,7 @@ Clear the active Flask session.
 }
 ```
 
----
+
 
 
 ### 3.4 Explainable Skill-Gap Engine & What-If Simulator
@@ -422,12 +416,12 @@ Clear the active Flask session.
 
 #### `GET /api/skills/gap/opportunity/<int:id>`
 - **Auth:** `student` role
-=======
+
 ### `GET /api/v1/auth/me`
 Return the currently authenticated user's identity and basic summary for session validation and navbar rendering.
 
 - **Auth:** Authenticated (`student` or `admin`)
->>>>>>> origin/frontend-dev
+>>>>>>>>> Temporary merge branch 2
 - **Response `200 OK`:**
 ```json
 {
@@ -483,6 +477,17 @@ Return the currently authenticated user's identity and basic summary for session
 ```json
 {
   "success": true,
+  "message": "Logged out successfully.",
+  "data": null
+}
+```
+
+
+
+### `GET /api/v1/auth/me`
+Return the currently authenticated user's identity and basic summary for session validation and navbar rendering.
+
+- **Auth:** Authenticated (`student` or `admin`)
   "data": {
     "current_readiness": 88.5,
     "simulated_readiness": 96.0,
@@ -492,10 +497,9 @@ Return the currently authenticated user's identity and basic summary for session
     ],
     "explanation": "Adding verified Docker at level 3 closes your Critical gap and raises readiness by 7.5%."
   }
-}
+
 ```
 
----
 
 ### 3.5 Opportunities & Application Tracker (`/api/opportunities`, `/api/applications`)
 
@@ -551,6 +555,30 @@ Return the currently authenticated user's identity and basic summary for session
 ```json
 {
   "success": true,
+  "message": "Authenticated user fetched.",
+  "data": {
+    "user": {
+      "id": 12,
+      "full_name": "Aarav Sharma",
+      "email": "aarav.sharma@college.edu",
+      "role": "student",
+      "unread_notifications": 3
+    }
+  }
+}
+
+- **Errors:** `401 UNAUTHORIZED` when session is missing or expired.
+
+
+
+## 3. Planned Contracts for Upcoming Phases (To Be Detailed Per Phase)
+
+- **Phase 2:** `/student/dashboard`, `/student/profile`, `/student/skills`
+- **Phase 3:** `/opportunities`, `/opportunities/<id>`, `/opportunities/<id>/apply`, `/applications`
+- **Phase 4:** `/analysis/opportunity/<id>`, `/analysis/role/<id>`, `/analysis/what-if`
+- **Phase 5:** `/analysis/role-comparison`, `/roadmap`, `/quizzes`, `/student/resume`, `/study-plan`
+- **Phase 6:** `/admin/dashboard`, `/admin/opportunities`, `/admin/roles`, `/admin/skills`, `/admin/resources`, `/admin/quizzes`, `/admin/students`, `/admin/opportunities/<id>/applicants`, `/admin/analytics/heatmap`, `/admin/analytics/placements`
+- **Phase 7:** `/student/gamification`, `/notifications`, `/student/readiness-card`
   "data": {
     "application_id": 6,
     "status": "Rejected",
@@ -566,9 +594,8 @@ Return the currently authenticated user's identity and basic summary for session
     }
   }
 }
-```
 
----
+
 
 ### 3.6 Admin APIs (`/api/admin`, `/api/analytics`)
 
@@ -616,7 +643,7 @@ Return the currently authenticated user's identity and basic summary for session
   }
 }
 ```
-=======
+=========
   "message": "Authenticated user fetched.",
   "data": {
     "user": {
@@ -631,7 +658,6 @@ Return the currently authenticated user's identity and basic summary for session
 ```
 - **Errors:** `401 UNAUTHORIZED` when session is missing or expired.
 
----
 
 ## 3. Planned Contracts for Upcoming Phases (To Be Detailed Per Phase)
 
@@ -641,4 +667,4 @@ Return the currently authenticated user's identity and basic summary for session
 - **Phase 5:** `/analysis/role-comparison`, `/roadmap`, `/quizzes`, `/student/resume`, `/study-plan`
 - **Phase 6:** `/admin/dashboard`, `/admin/opportunities`, `/admin/roles`, `/admin/skills`, `/admin/resources`, `/admin/quizzes`, `/admin/students`, `/admin/opportunities/<id>/applicants`, `/admin/analytics/heatmap`, `/admin/analytics/placements`
 - **Phase 7:** `/student/gamification`, `/notifications`, `/student/readiness-card`
->>>>>>> origin/frontend-dev
+

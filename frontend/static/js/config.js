@@ -7,7 +7,7 @@
 const IS_STATIC_PREVIEW = window.location.pathname.includes("/templates/");
 
 export const API_CONFIG = {
-  BASE_URL: window.PLACEPATH_API_BASE || "/api/v1",
+  BASE_URL: window.PLACEPATH_API_BASE || "/api",
   TIMEOUT_MS: 15000,
 };
 
@@ -25,9 +25,13 @@ export const API_ENDPOINTS = {
     DASHBOARD: "/student/dashboard",
     PROFILE: "/student/profile",
     SKILLS: "/student/skills",
+    SKILL_DETAIL: (skillId) => `/student/skills/${skillId}`,
     RESUME: "/student/resume",
     GAMIFICATION: "/student/gamification",
     READINESS_CARD: "/student/readiness-card",
+  },
+  SKILLS: {
+    CATALOG: "/skills",
   },
   OPPORTUNITIES: {
     LIST: "/opportunities",

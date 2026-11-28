@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Manage Skills &amp; Prerequisites — PlacePath Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+  <link rel="stylesheet" href="/static/css/responsive.css" />
+</head>
+<body>
+  <div class="pp-app-shell" data-pp-shell data-role="admin" data-active="admin-skills" data-title="Skills &amp; Prerequisite DAG" data-subtitle="Maintain canonical skill taxonomy and dependency ordering">
+    <main class="pp-content">
+      <div class="pp-page-header">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Skills &amp; Prerequisites</h2>
+          <p class="small text-secondary-pp mb-0">Manage skills and prerequisite relationships used by the Roadmap topological sorter.</p>
+        </div>
+        <button id="newSkillBtn" type="button" class="btn btn-pp-primary btn-sm">
+          <i class="bi bi-plus-lg me-1"></i> Add Skill
+        </button>
+      </div>
+
+      <div id="adminErrorBox" class="d-none mb-4"></div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="pp-card">
+            <div class="pp-card-header"><h3 class="h6 fw-semibold mb-0">Skill Catalog</h3></div>
+            <div class="table-responsive">
+              <table class="pp-table">
+                <thead>
+                  <tr>
+                    <th>Skill</th>
+                    <th>Category</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminSkillsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="pp-card p-4 mb-4">
+            <h3 class="h6 fw-semibold mb-3">Link Prerequisite Edge</h3>
+            <form id="prereqForm" class="d-flex flex-column gap-2">
+              <div>
+                <label class="form-label pp-form-label">Target Skill</label>
+                <select id="prereqTargetSelect" name="skill_id" class="form-select pp-input form-select-sm" required></select>
+              </div>
+              <div>
+                <label class="form-label pp-form-label">Requires Prerequisite</label>
+                <select id="prereqParentSelect" name="prerequisite_skill_id" class="form-select pp-input form-select-sm" required></select>
+              </div>
+              <button id="addPrereqBtn" type="submit" class="btn btn-pp-primary btn-sm mt-2">Add Prerequisite</button>
+            </form>
+          </div>
+
+          <div class="pp-card">
+            <div class="pp-card-header"><h3 class="h6 fw-semibold mb-0">Active Prerequisites</h3></div>
+            <div id="adminPrereqList" class="p-0"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Skill Modal -->
+  <div class="modal fade" id="skillCrudModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--pp-bg-elevated); border: 1px solid var(--pp-border-strong);">
+        <div class="modal-header border-bottom" style="border-color: var(--pp-border-subtle) !important;">
+          <h5 id="skillModalTitle" class="modal-title h6 fw-bold">Add Skill</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="skillCrudForm" novalidate>
+          <div class="modal-body">
+            <input type="hidden" name="id" />
+            <div class="mb-3">
+              <label class="form-label pp-form-label">Skill Name</label>
+              <input type="text" name="name" class="form-control pp-input" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label pp-form-label">Category</label>
+              <select name="category" class="form-select pp-input" required>
+                <option value="Programming">Programming</option>
+                <option value="Web">Web</option>
+                <option value="Database">Database</option>
+                <option value="Cloud/DevOps">Cloud/DevOps</option>
+                <option value="Data/AI">Data/AI</option>
+                <option value="Core/CS">Core/CS</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label pp-form-label">Description</label>
+              <textarea name="description" rows="2" class="form-control pp-input"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-top" style="border-color: var(--pp-border-subtle) !important;">
+            <button type="button" class="btn btn-pp-outline btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button id="saveSkillBtn" type="submit" class="btn btn-pp-primary btn-sm">Save Skill</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/static/js/admin.js"></script>
+</body>
+</html>

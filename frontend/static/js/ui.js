@@ -247,6 +247,7 @@ const STUDENT_NAV = [
   {
     section: "Profile & Alerts",
     items: [
+      { key: "gamification", label: "XP & Skill Tree", icon: "bi-trophy-fill", href: APP_ROUTES.STUDENT_GAMIFICATION },
       { key: "readiness-card", label: "Readiness Card", icon: "bi-qr-code", href: APP_ROUTES.STUDENT_READINESS_CARD },
       { key: "notifications", label: "Notifications", icon: "bi-bell-fill", href: APP_ROUTES.STUDENT_NOTIFICATIONS },
     ],
@@ -304,7 +305,104 @@ export function renderSidebarNav(role = "student", activeKey = "dashboard") {
     .join("");
 }
 
+export function mountShellChrome() {
+  const shell = document.querySelector("[data-pp-shell]");
+  if (!shell || document.getElementById("ppSidebar")) return;
+
+  const role = shell.dataset.role || "student";
+  const title = shell.dataset.title || "PlacePath";
+  const subtitle = shell.dataset.subtitle || "";
+  const mainEl = shell.querySelector("main.pp-content");
+  if (!mainEl) return;
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "ppSidebarBackdrop";
+  backdrop.className = "pp-sidebar-backdrop";
+
+  const sidebar = document.createElement("aside");
+  sidebar.id = "ppSidebar";
+  sidebar.className = "pp-sidebar";
+  sidebar.setAttribute("aria-label", "Primary Navigation");
+  sidebar.innerHTML = `
+    <div class="pp-sidebar-header">
+      <a href="${APP_ROUTES.LANDING}" class="pp-brand">
+        <span class="pp-brand-icon"><i class="bi bi-compass-fill"></i></span>
+        <span>Place<span class="text-gradient">Path</span></span>
+      </a>
+      <button id="ppCloseSidebarBtn" type="button" class="btn btn-pp-icon d-lg-none" aria-label="Close sidebar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <nav id="ppSidebarNav" class="pp-sidebar-body"></nav>
+    <div class="pp-sidebar-footer">
+      <button type="button" class="btn btn-pp-outline w-100 btn-sm d-flex align-items-center justify-content-center gap-2" data-action="logout">
+        <i class="bi bi-box-arrow-left"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  `;
+
+  const mainWrapper = document.createElement("div");
+  mainWrapper.className = "pp-main-wrapper";
+  const notifHref =
+    role === "admin" ? APP_ROUTES.ADMIN_DASHBOARD : APP_ROUTES.STUDENT_NOTIFICATIONS;
+  const profileHref =
+    role === "admin" ? APP_ROUTES.ADMIN_DASHBOARD : APP_ROUTES.STUDENT_PROFILE;
+
+  mainWrapper.innerHTML = `
+    <header class="pp-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="ppMobileMenuBtn" type="button" class="btn btn-pp-icon d-lg-none" aria-label="Open navigation">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <h1 id="ppTopbarTitle" class="h6 mb-0 fw-semibold">${escapeHtml(title)}</h1>
+          ${subtitle ? `<div id="ppTopbarSubtitle" class="small text-muted-pp d-none d-sm-block">${escapeHtml(subtitle)}</div>` : ""}
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-pp-icon" data-action="toggle-theme" title="Toggle Theme" aria-label="Toggle theme">
+          <i data-theme-icon class="bi bi-sun-fill"></i>
+        </button>
+        ${
+          role === "student"
+            ? `<a href="${notifHref}" class="btn btn-pp-icon position-relative" aria-label="Notifications">
+                 <i class="bi bi-bell"></i>
+                 <span id="ppNotifCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 0.65rem;">0</span>
+               </a>`
+            : ""
+        }
+        <div class="dropdown">
+          <button class="pp-user-chip dropdown-toggle border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span id="ppUserAvatar" class="pp-avatar">${role === "admin" ? "AD" : "ST"}</span>
+            <span class="d-none d-md-flex flex-column text-start lh-sm me-1">
+              <span id="ppUserName" class="small fw-semibold">${role === "admin" ? "Placement Officer" : "Student"}</span>
+              <span id="ppUserRole" class="text-muted-pp" style="font-size: 0.72rem;">${role === "admin" ? "Placement Officer" : "Student"}</span>
+            </span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg" style="background-color: var(--pp-bg-elevated); border-color: var(--pp-border-subtle);">
+            <li><a class="dropdown-item text-body d-flex align-items-center gap-2" href="${profileHref}"><i class="bi bi-person"></i> ${role === "admin" ? "Admin Overview" : "Profile &amp; Skills"}</a></li>
+            ${
+              role === "student"
+                ? `<li><a class="dropdown-item text-body d-flex align-items-center gap-2" href="${APP_ROUTES.STUDENT_READINESS_CARD}"><i class="bi bi-qr-code"></i> Readiness Card</a></li>`
+                : ""
+            }
+            <li><hr class="dropdown-divider" /></li>
+            <li><button type="button" class="dropdown-item text-danger d-flex align-items-center gap-2" data-action="logout"><i class="bi bi-box-arrow-right"></i> Sign Out</button></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+  `;
+
+  mainWrapper.appendChild(mainEl);
+  shell.appendChild(backdrop);
+  shell.appendChild(sidebar);
+  shell.appendChild(mainWrapper);
+}
+
 export function initAppShell({ role = "student", activeKey = "dashboard", user = null } = {}) {
+  mountShellChrome();
   initThemeToggle();
   renderSidebarNav(role, activeKey);
 
@@ -326,7 +424,7 @@ export function initAppShell({ role = "student", activeKey = "dashboard", user =
   // Populate user identity if available
   if (user) {
     const normalizedName =
-      user.full_name || user.profile?.full_name || user.email || "Student";
+      user.full_name || user.student_profile?.full_name || user.profile?.full_name || user.email || "Student";
     const normalizedRole = user.role || "student";
     const unreadCount =
       typeof user.unread_notifications === "number"
@@ -393,6 +491,25 @@ export function getDaysRemaining(isoString) {
   if (Number.isNaN(target.getTime())) return null;
   const diffMs = target.getTime() - Date.now();
   return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+}
+
+export function getApplicationStatusBadge(status) {
+  const map = {
+    Applied: "pp-badge-blue",
+    "Under Review": "pp-badge-purple",
+    Shortlisted: "pp-badge-success",
+    "Interview Scheduled": "pp-badge-warning",
+    Selected: "pp-badge-success",
+    Rejected: "pp-badge-danger",
+  };
+  return `<span class="pp-badge ${map[status] || "pp-badge-blue"}">${escapeHtml(status || "Applied")}</span>`;
+}
+
+export function bindDataRoutes() {
+  document.querySelectorAll("[data-route]").forEach((el) => {
+    const key = el.getAttribute("data-route");
+    if (APP_ROUTES[key]) el.setAttribute("href", APP_ROUTES[key]);
+  });
 }
 
 export function escapeHtml(str) {

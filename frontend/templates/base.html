@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="" />
+  <title>PlacePath — Workspace Shell</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- PlacePath Styles -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+  <link rel="stylesheet" href="/static/css/responsive.css" />
+</head>
+<body>
+  <div class="pp-app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="ppSidebarBackdrop" class="pp-sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="ppSidebar" class="pp-sidebar" aria-label="Primary Navigation">
+      <div class="pp-sidebar-header">
+        <a href="/" class="pp-brand" data-route="LANDING">
+          <span class="pp-brand-icon"><i class="bi bi-compass-fill"></i></span>
+          <span>Place<span class="text-gradient">Path</span></span>
+        </a>
+        <button id="ppCloseSidebarBtn" type="button" class="btn btn-pp-icon d-lg-none" aria-label="Close sidebar">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav id="ppSidebarNav" class="pp-sidebar-body"></nav>
+
+      <div class="pp-sidebar-footer">
+        <button type="button" class="btn btn-pp-outline w-100 btn-sm d-flex align-items-center justify-content-center gap-2" data-action="logout">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="pp-main-wrapper">
+      <header class="pp-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button id="ppMobileMenuBtn" type="button" class="btn btn-pp-icon d-lg-none" aria-label="Open navigation">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h1 id="ppTopbarTitle" class="h6 mb-0 fw-semibold">PlacePath Application Shell</h1>
+            <div id="ppTopbarSubtitle" class="small text-muted-pp d-none d-sm-block">
+              Shared authenticated layout for Student &amp; Admin portals
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-pp-icon" data-action="toggle-theme" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
+            <i data-theme-icon class="bi bi-sun-fill"></i>
+          </button>
+
+          <a href="#" data-route="STUDENT_NOTIFICATIONS" class="btn btn-pp-icon position-relative" aria-label="Notifications">
+            <i class="bi bi-bell"></i>
+            <span id="ppNotifCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 0.65rem;">0</span>
+          </a>
+
+          <div class="dropdown">
+            <button class="pp-user-chip dropdown-toggle border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span id="ppUserAvatar" class="pp-avatar">PP</span>
+              <span class="d-none d-md-flex flex-column text-start lh-sm me-1">
+                <span id="ppUserName" class="small fw-semibold">Authenticated User</span>
+                <span id="ppUserRole" class="text-muted-pp" style="font-size: 0.72rem;">Role</span>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg" style="background-color: var(--pp-bg-elevated); border-color: var(--pp-border-subtle);">
+              <li>
+                <a class="dropdown-item text-body d-flex align-items-center gap-2" href="#" data-route="STUDENT_PROFILE">
+                  <i class="bi bi-person"></i> Profile
+                </a>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item text-body d-flex align-items-center gap-2" data-action="toggle-theme">
+                  <i data-theme-icon class="bi bi-sun-fill"></i>
+                  <span data-theme-label>Light Mode</span>
+                </button>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <button type="button" class="dropdown-item text-danger d-flex align-items-center gap-2" data-action="logout">
+                  <i class="bi bi-box-arrow-right"></i> Sign Out
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main id="ppMainContent" class="pp-content">
+        <div class="pp-card p-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <div>
+              <span class="pp-badge pp-badge-purple mb-2">Phase 1 Shell Reference</span>
+              <h2 class="h5 mb-1">Base Authenticated Layout</h2>
+              <p class="small text-secondary-pp mb-0">
+                This shared shell powers all Student and Placement Officer pages in Phases 2–7. Preview either navigation role below.
+              </p>
+            </div>
+            <div class="btn-group" role="group" aria-label="Preview Sidebar Role">
+              <button type="button" class="btn btn-pp-outline btn-sm" id="previewStudentNavBtn">Student Nav</button>
+              <button type="button" class="btn btn-pp-outline btn-sm" id="previewAdminNavBtn">Admin Nav</button>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#" data-route="LANDING" class="btn btn-pp-outline btn-sm">Back to Landing</a>
+            <a href="#" data-route="LOGIN" class="btn btn-pp-primary btn-sm">Go to Login</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { APP_ROUTES } from "/static/js/config.js";
+    import { initAppShell, renderSidebarNav } from "/static/js/ui.js";
+
+    document.querySelectorAll("[data-route]").forEach((el) => {
+      const key = el.getAttribute("data-route");
+      if (APP_ROUTES[key]) el.setAttribute("href", APP_ROUTES[key]);
+    });
+
+    initAppShell({ role: "student", activeKey: "dashboard" });
+
+    document.getElementById("previewStudentNavBtn")?.addEventListener("click", () => {
+      renderSidebarNav("student", "dashboard");
+    });
+    document.getElementById("previewAdminNavBtn")?.addEventListener("click", () => {
+      renderSidebarNav("admin", "admin-dashboard");
+    });
+  </script>
+</body>
+</html>

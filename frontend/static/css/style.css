@@ -1,0 +1,623 @@
+/* ==========================================================================
+   PlacePath Design System — Core Styles & Theme Tokens
+   Dark navy SaaS aesthetic with purple & blue accents + Light mode support
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Core Surfaces */
+  --pp-bg-canvas: #070b14;
+  --pp-bg-base: #0b1120;
+  --pp-bg-elevated: #11192e;
+  --pp-bg-surface: #162038;
+  --pp-bg-surface-hover: #1d2a49;
+  --pp-bg-input: #0e1629;
+
+  /* Borders */
+  --pp-border-subtle: rgba(148, 163, 184, 0.14);
+  --pp-border-strong: rgba(148, 163, 184, 0.28);
+  --pp-border-focus: rgba(139, 92, 246, 0.65);
+
+  /* Typography */
+  --pp-text-primary: #f1f5f9;
+  --pp-text-secondary: #94a3b8;
+  --pp-text-muted: #64748b;
+  --pp-text-inverse: #ffffff;
+
+  /* Brand Accents (Purple + Blue) */
+  --pp-accent-purple: #8b5cf6;
+  --pp-accent-purple-hover: #7c3aed;
+  --pp-accent-blue: #3b82f6;
+  --pp-accent-blue-hover: #2563eb;
+  --pp-accent-cyan: #06b6d4;
+  --pp-gradient-brand: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+  --pp-gradient-brand-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(59, 130, 246, 0.16) 100%);
+
+  /* Semantic Status Colors */
+  --pp-success: #10b981;
+  --pp-success-soft: rgba(16, 185, 129, 0.14);
+  --pp-warning: #f59e0b;
+  --pp-warning-soft: rgba(245, 158, 11, 0.14);
+  --pp-danger: #ef4444;
+  --pp-danger-soft: rgba(239, 68, 68, 0.14);
+  --pp-info: #38bdf8;
+  --pp-info-soft: rgba(56, 189, 248, 0.14);
+
+  /* Shadows & Radii */
+  --pp-shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.35);
+  --pp-shadow-md: 0 10px 28px rgba(2, 6, 23, 0.45);
+  --pp-shadow-lg: 0 20px 50px rgba(2, 6, 23, 0.6);
+  --pp-shadow-glow: 0 0 28px rgba(124, 58, 237, 0.25);
+
+  --pp-radius-sm: 0.5rem;
+  --pp-radius-md: 0.75rem;
+  --pp-radius-lg: 1rem;
+  --pp-radius-xl: 1.25rem;
+
+  /* Fonts */
+  --pp-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pp-font-display: "Poppins", "Inter", sans-serif;
+
+  /* Bootstrap variable alignment */
+  --bs-body-bg: var(--pp-bg-base);
+  --bs-body-color: var(--pp-text-primary);
+  --bs-border-color: var(--pp-border-subtle);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --pp-bg-canvas: #eef2ff;
+  --pp-bg-base: #f8fafc;
+  --pp-bg-elevated: #ffffff;
+  --pp-bg-surface: #ffffff;
+  --pp-bg-surface-hover: #f1f5f9;
+  --pp-bg-input: #f8fafc;
+
+  --pp-border-subtle: rgba(15, 23, 42, 0.1);
+  --pp-border-strong: rgba(15, 23, 42, 0.2);
+  --pp-border-focus: rgba(124, 58, 237, 0.55);
+
+  --pp-text-primary: #0f172a;
+  --pp-text-secondary: #475569;
+  --pp-text-muted: #64748b;
+  --pp-text-inverse: #ffffff;
+
+  --pp-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --pp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --pp-shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.12);
+  --pp-shadow-glow: 0 8px 24px rgba(124, 58, 237, 0.16);
+
+  --bs-body-bg: var(--pp-bg-base);
+  --bs-body-color: var(--pp-text-primary);
+  --bs-border-color: var(--pp-border-subtle);
+  color-scheme: light;
+}
+
+/* ---------- Base Reset & Typography ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--pp-font-sans);
+  background-color: var(--pp-bg-base);
+  color: var(--pp-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display {
+  font-family: var(--pp-font-display);
+  letter-spacing: -0.02em;
+  color: var(--pp-text-primary);
+}
+
+a {
+  color: var(--pp-accent-blue);
+  text-decoration: none;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+a:hover {
+  color: var(--pp-accent-purple);
+}
+
+.text-secondary-pp {
+  color: var(--pp-text-secondary) !important;
+}
+
+.text-muted-pp {
+  color: var(--pp-text-muted) !important;
+}
+
+.text-gradient {
+  background: var(--pp-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Brand Mark ---------- */
+.pp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--pp-font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--pp-text-primary);
+}
+
+.pp-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.7rem;
+  background: var(--pp-gradient-brand);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: var(--pp-shadow-glow);
+  flex-shrink: 0;
+}
+
+/* ---------- Cards & Surfaces ---------- */
+.pp-card {
+  background-color: var(--pp-bg-surface);
+  border: 1px solid var(--pp-border-subtle);
+  border-radius: var(--pp-radius-lg);
+  box-shadow: var(--pp-shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pp-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: var(--pp-shadow-md);
+}
+
+.pp-card-glass {
+  background: linear-gradient(145deg, rgba(22, 32, 56, 0.85), rgba(15, 23, 42, 0.92));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--pp-radius-xl);
+  box-shadow: var(--pp-shadow-lg);
+}
+
+[data-theme="light"] .pp-card-glass {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.pp-card-header {
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid var(--pp-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pp-card-body {
+  padding: 1.35rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-pp-primary {
+  background: var(--pp-gradient-brand);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  border-radius: var(--pp-radius-sm);
+  padding: 0.62rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.32);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-pp-primary:hover,
+.btn-pp-primary:focus {
+  color: #ffffff;
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.42);
+}
+
+.btn-pp-primary:disabled {
+  opacity: 0.65;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-pp-outline {
+  background-color: transparent;
+  color: var(--pp-text-primary);
+  border: 1px solid var(--pp-border-strong);
+  font-weight: 500;
+  border-radius: var(--pp-radius-sm);
+  padding: 0.6rem 1.15rem;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-pp-outline:hover {
+  background-color: var(--pp-bg-surface-hover);
+  border-color: var(--pp-accent-purple);
+  color: var(--pp-text-primary);
+}
+
+.btn-pp-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--pp-radius-sm);
+  background-color: var(--pp-bg-surface);
+  border: 1px solid var(--pp-border-subtle);
+  color: var(--pp-text-secondary);
+  transition: all 0.16s ease;
+}
+
+.btn-pp-icon:hover {
+  color: var(--pp-text-primary);
+  border-color: var(--pp-accent-purple);
+  background-color: var(--pp-bg-surface-hover);
+}
+
+/* ---------- Forms & Inputs ---------- */
+.pp-form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pp-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.pp-input,
+.form-control.pp-input,
+.form-select.pp-input {
+  background-color: var(--pp-bg-input);
+  border: 1px solid var(--pp-border-subtle);
+  color: var(--pp-text-primary);
+  border-radius: var(--pp-radius-sm);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.94rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.pp-input::placeholder {
+  color: var(--pp-text-muted);
+}
+
+.pp-input:focus,
+.form-control.pp-input:focus,
+.form-select.pp-input:focus {
+  background-color: var(--pp-bg-input);
+  color: var(--pp-text-primary);
+  border-color: var(--pp-accent-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.pp-input.is-invalid {
+  border-color: var(--pp-danger);
+}
+
+.pp-input-group-text {
+  background-color: var(--pp-bg-elevated);
+  border: 1px solid var(--pp-border-subtle);
+  color: var(--pp-text-secondary);
+}
+
+.form-check-input {
+  background-color: var(--pp-bg-input);
+  border-color: var(--pp-border-strong);
+}
+
+.form-check-input:checked {
+  background-color: var(--pp-accent-purple);
+  border-color: var(--pp-accent-purple);
+}
+
+/* Password strength bar */
+.pp-strength-track {
+  height: 5px;
+  background-color: var(--pp-border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pp-strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+/* ---------- Badges & Pills ---------- */
+.pp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.pp-badge-purple {
+  background: rgba(139, 92, 246, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.32);
+}
+
+[data-theme="light"] .pp-badge-purple {
+  color: #6d28d9;
+}
+
+.pp-badge-blue {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.32);
+}
+
+[data-theme="light"] .pp-badge-blue {
+  color: #1d4ed8;
+}
+
+.pp-badge-success {
+  background: var(--pp-success-soft);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="light"] .pp-badge-success {
+  color: #047857;
+}
+
+.pp-badge-warning {
+  background: var(--pp-warning-soft);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+[data-theme="light"] .pp-badge-warning {
+  color: #b45309;
+}
+
+.pp-badge-danger {
+  background: var(--pp-danger-soft);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+[data-theme="light"] .pp-badge-danger {
+  color: #b91c1c;
+}
+
+/* ---------- Progress Bars ---------- */
+.pp-progress {
+  height: 8px;
+  background-color: rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pp-progress-bar {
+  height: 100%;
+  background: var(--pp-gradient-brand);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* ---------- Tables ---------- */
+.pp-table {
+  width: 100%;
+  color: var(--pp-text-primary);
+  margin-bottom: 0;
+}
+
+.pp-table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--pp-text-muted);
+  border-bottom: 1px solid var(--pp-border-subtle);
+  padding: 0.85rem 1rem;
+  background-color: rgba(148, 163, 184, 0.04);
+}
+
+.pp-table tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--pp-border-subtle);
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+.pp-table tbody tr:hover {
+  background-color: var(--pp-bg-surface-hover);
+}
+
+/* ---------- Alerts, Toasts, Loaders, Empty & Error States ---------- */
+.pp-alert {
+  border-radius: var(--pp-radius-md);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border: 1px solid transparent;
+}
+
+.pp-alert-danger {
+  background-color: var(--pp-danger-soft);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+}
+
+[data-theme="light"] .pp-alert-danger {
+  color: #991b1b;
+}
+
+.pp-alert-success {
+  background-color: var(--pp-success-soft);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #a7f3d0;
+}
+
+[data-theme="light"] .pp-alert-success {
+  color: #065f46;
+}
+
+.pp-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 370px;
+  width: calc(100vw - 2.5rem);
+}
+
+.pp-toast {
+  background-color: var(--pp-bg-elevated);
+  border: 1px solid var(--pp-border-strong);
+  border-radius: var(--pp-radius-md);
+  box-shadow: var(--pp-shadow-lg);
+  color: var(--pp-text-primary);
+}
+
+.pp-page-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 11, 20, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  z-index: 1085;
+}
+
+.pp-state-box {
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--pp-border-strong);
+  border-radius: var(--pp-radius-lg);
+  background-color: rgba(148, 163, 184, 0.03);
+}
+
+.pp-state-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--pp-gradient-brand-soft);
+  color: var(--pp-accent-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+
+/* ---------- Landing Page Styles ---------- */
+.pp-public-nav {
+  background-color: rgba(11, 17, 32, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--pp-border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+[data-theme="light"] .pp-public-nav {
+  background-color: rgba(248, 250, 252, 0.88);
+}
+
+.pp-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 4rem;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.2), transparent 45%),
+    var(--pp-bg-base);
+}
+
+.pp-hero-title {
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.pp-formula-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  background-color: var(--pp-bg-input);
+  border: 1px solid var(--pp-border-subtle);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--pp-radius-sm);
+  color: var(--pp-text-primary);
+}
+
+.pp-feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-gradient-brand-soft);
+  color: var(--pp-accent-purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Auth Split Layout ---------- */
+.pp-auth-wrapper {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background-color: var(--pp-bg-base);
+}
+
+.pp-auth-aside {
+  position: relative;
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.34), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.28), transparent 55%),
+    var(--pp-bg-canvas);
+  border-right: 1px solid var(--pp-border-subtle);
+}
+
+.pp-auth-main {
+  padding: 2.25rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pp-auth-card {
+  width: 100%;
+  max-width: 500px;
+}
+
+.pp-footer {
+  border-top: 1px solid var(--pp-border-subtle);
+  background-color: var(--pp-bg-elevated);
+  padding: 2.5rem 0;
+}

@@ -64,8 +64,8 @@ function populateRegistrationDropdowns() {
   if (branchSelect) {
     APP_CONSTANTS.BRANCH_OPTIONS.forEach((branch) => {
       const opt = document.createElement("option");
-      opt.value = branch;
-      opt.textContent = branch;
+      opt.value = typeof branch === "string" ? branch : branch.value;
+      opt.textContent = typeof branch === "string" ? branch : branch.label;
       branchSelect.appendChild(opt);
     });
   }
@@ -275,13 +275,14 @@ export async function requireAuth(expectedRole = null) {
     return null;
   }
 
+  const profileData = raw.student_profile || raw.profile || null;
   const user = {
     id: raw.id ?? raw.user_id,
     email: raw.email,
     role: raw.role || "student",
-    full_name: raw.full_name || raw.profile?.full_name || raw.email,
+    full_name: raw.full_name || profileData?.full_name || raw.email,
     unread_notifications: raw.unread_notifications ?? 0,
-    profile: raw.profile || null,
+    profile: profileData,
   };
 
   if (expectedRole && user.role !== expectedRole) {

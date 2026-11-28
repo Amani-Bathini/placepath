@@ -246,3 +246,100 @@
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* ---------- Phase 3-7: Timelines, Simulator, Skill Tree, Heatmap & Readiness Card ---------- */
+.pp-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  position: relative;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+.pp-timeline-step {
+  flex: 1;
+  min-width: 96px;
+  text-align: center;
+  position: relative;
+}
+
+.pp-timeline-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin: 0 auto 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  border: 2px solid var(--pp-border-strong);
+  background-color: var(--pp-bg-input);
+  color: var(--pp-text-muted);
+}
+
+.pp-timeline-step.done .pp-timeline-dot {
+  background: var(--pp-success);
+  border-color: var(--pp-success);
+  color: #fff;
+}
+
+.pp-timeline-step.current .pp-timeline-dot {
+  background: var(--pp-gradient-brand);
+  border-color: var(--pp-accent-purple);
+  color: #fff;
+  box-shadow: var(--pp-shadow-glow);
+}
+
+.pp-timeline-step.rejected .pp-timeline-dot {
+  background: var(--pp-danger);
+  border-color: var(--pp-danger);
+  color: #fff;
+}
+
+.pp-dropzone {
+  border: 2px dashed var(--pp-border-strong);
+  border-radius: var(--pp-radius-lg);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background-color: rgba(139, 92, 246, 0.04);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pp-dropzone.dragover,
+.pp-dropzone:hover {
+  border-color: var(--pp-accent-purple);
+  background-color: rgba(139, 92, 246, 0.1);
+}
+
+.pp-heatmap-cell {
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.65rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.pp-skill-tree-tier {
+  border-left: 3px solid var(--pp-accent-purple);
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pp-readiness-card-sheet {
+  max-width: 780px;
+  margin: 0 auto;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow: var(--pp-shadow-lg);
+}
+
+@media print {
+  .pp-readiness-card-sheet {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

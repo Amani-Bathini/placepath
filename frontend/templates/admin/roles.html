@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Manage Job Roles — PlacePath Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+  <link rel="stylesheet" href="/static/css/responsive.css" />
+</head>
+<body>
+  <div class="pp-app-shell" data-pp-shell data-role="admin" data-active="admin-roles" data-title="Manage Job Roles" data-subtitle="Define role benchmarks and weighted required skill blueprints">
+    <main class="pp-content">
+      <div class="pp-page-header">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Job Role Blueprints</h2>
+          <p class="small text-secondary-pp mb-0">Used for Role Comparison, Best-Fit recommendations, and Roadmaps.</p>
+        </div>
+        <button id="newRoleBtn" type="button" class="btn btn-pp-primary btn-sm">
+          <i class="bi bi-plus-lg me-1"></i> Create Job Role
+        </button>
+      </div>
+
+      <div id="adminErrorBox" class="d-none mb-4"></div>
+
+      <div class="pp-card">
+        <div class="table-responsive">
+          <table class="pp-table">
+            <thead>
+              <tr>
+                <th>Role Title</th>
+                <th>Category</th>
+                <th>Avg Salary</th>
+                <th>Required Skills</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminRolesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Role Modal -->
+  <div class="modal fade" id="roleCrudModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--pp-bg-elevated); border: 1px solid var(--pp-border-strong);">
+        <div class="modal-header border-bottom" style="border-color: var(--pp-border-subtle) !important;">
+          <h5 id="roleModalTitle" class="modal-title h6 fw-bold">Create Job Role</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="roleCrudForm" novalidate>
+          <div class="modal-body">
+            <input type="hidden" name="id" />
+            <div class="mb-3">
+              <label class="form-label pp-form-label">Role Title</label>
+              <input type="text" name="title" class="form-control pp-input" required />
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label pp-form-label">Category</label>
+                <input type="text" name="category" class="form-control pp-input" placeholder="Engineering / Data" required />
+              </div>
+              <div class="col-6">
+                <label class="form-label pp-form-label">Avg Salary</label>
+                <input type="text" name="avg_base_salary" class="form-control pp-input" placeholder="8 - 14 LPA" />
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label pp-form-label">Description</label>
+              <textarea name="description" rows="3" class="form-control pp-input"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-top" style="border-color: var(--pp-border-subtle) !important;">
+            <button type="button" class="btn btn-pp-outline btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button id="saveRoleBtn" type="submit" class="btn btn-pp-primary btn-sm">Save Role</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/static/js/admin.js"></script>
+</body>
+</html>

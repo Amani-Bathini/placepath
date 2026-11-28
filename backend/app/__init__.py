@@ -82,25 +82,122 @@ def create_app(config_name=None):
     def register_page():
         return render_template("auth/register.html")
 
+    @app.route("/base", methods=["GET"])
+    @app.route("/app", methods=["GET"])
+    def app_shell():
+        return render_template("base.html")
+
     @app.route("/student/dashboard", methods=["GET"])
     def student_dashboard_page():
-        template_path = FRONTEND_TEMPLATES / "student" / "dashboard.html"
-        if template_path.exists():
-            return render_template("student/dashboard.html")
-        return render_template("base.html")
+        return render_template("student/dashboard.html")
 
     @app.route("/student/profile", methods=["GET"])
     def student_profile_page():
-        template_path = FRONTEND_TEMPLATES / "student" / "profile.html"
-        if template_path.exists():
-            return render_template("student/profile.html")
-        return render_template("base.html")
+        return render_template("student/profile.html")
 
-    @app.route("/student/<path:subpath>", methods=["GET"])
-    @app.route("/admin/<path:subpath>", methods=["GET"])
-    @app.route("/app", methods=["GET"])
-    def app_shell(subpath=None):
-        return render_template("base.html")
+    @app.route("/student/resume", methods=["GET"])
+    def student_resume_page():
+        return render_template("student/resume.html")
+
+    @app.route("/student/opportunities", methods=["GET"])
+    def student_opportunities_page():
+        return render_template("student/opportunities.html")
+
+    @app.route("/student/opportunity", methods=["GET"])
+    def student_opportunity_detail_page():
+        return render_template("student/opportunity_detail.html")
+
+    @app.route("/student/applications", methods=["GET"])
+    def student_applications_page():
+        return render_template("student/applications.html")
+
+    @app.route("/student/skill-gap", methods=["GET"])
+    def student_skill_gap_page():
+        return render_template("student/skill_gap.html")
+
+    @app.route("/student/what-if", methods=["GET"])
+    def student_what_if_page():
+        return render_template("student/what_if.html")
+
+    @app.route("/student/roles", methods=["GET"])
+    def student_roles_page():
+        return render_template("student/role_comparison.html")
+
+    @app.route("/student/roadmap", methods=["GET"])
+    def student_roadmap_page():
+        return render_template("student/roadmap.html")
+
+    @app.route("/student/study-plan", methods=["GET"])
+    def student_study_plan_page():
+        return render_template("student/study_plan.html")
+
+    @app.route("/student/quizzes", methods=["GET"])
+    def student_quizzes_page():
+        return render_template("student/quizzes.html")
+
+    @app.route("/student/gamification", methods=["GET"])
+    def student_gamification_page():
+        return render_template("student/gamification.html")
+
+    @app.route("/student/notifications", methods=["GET"])
+    def student_notifications_page():
+        return render_template("student/notifications.html")
+
+    @app.route("/student/readiness-card", methods=["GET"])
+    def student_readiness_card_page():
+        return render_template("student/readiness_card.html")
+
+    @app.route("/admin/dashboard", methods=["GET"])
+    def admin_dashboard_page():
+        return render_template("admin/dashboard.html")
+
+    @app.route("/admin/opportunities", methods=["GET"])
+    def admin_opportunities_page():
+        return render_template("admin/opportunities.html")
+
+    @app.route("/admin/roles", methods=["GET"])
+    def admin_roles_page():
+        return render_template("admin/roles.html")
+
+    @app.route("/admin/skills", methods=["GET"])
+    def admin_skills_page():
+        return render_template("admin/skills.html")
+
+    @app.route("/admin/resources", methods=["GET"])
+    def admin_resources_page():
+        return render_template("admin/resources.html")
+
+    @app.route("/admin/quizzes", methods=["GET"])
+    def admin_quizzes_page():
+        return render_template("admin/quizzes.html")
+
+    @app.route("/admin/students", methods=["GET"])
+    def admin_students_page():
+        return render_template("admin/students.html")
+
+    @app.route("/admin/applicants", methods=["GET"])
+    def admin_applicants_page():
+        return render_template("admin/applicants.html")
+
+    @app.route("/admin/heatmap", methods=["GET"])
+    def admin_heatmap_page():
+        return render_template("admin/heatmap.html")
+
+    @app.route("/admin/analytics", methods=["GET"])
+    def admin_analytics_page():
+        return render_template("admin/analytics.html")
+
+    # CSRF Token API Endpoint (expected by frontend/static/js/api.js)
+    @app.route("/api/auth/csrf", methods=["GET"])
+    @app.route("/api/v1/auth/csrf", methods=["GET"])
+    def get_csrf_token():
+        return jsonify({
+            "success": True,
+            "data": {
+                "csrf_token": generate_csrf()
+            },
+            "message": "CSRF token generated"
+        }), 200
 
     # System Health Check endpoint
     @app.route("/api/health", methods=["GET"])

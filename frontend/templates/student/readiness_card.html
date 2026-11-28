@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Placement Readiness Card — PlacePath</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+  <link rel="stylesheet" href="/static/css/responsive.css" />
+</head>
+<body>
+  <div class="pp-app-shell" data-pp-shell data-role="student" data-active="readiness-card" data-title="Readiness Card" data-subtitle="Verified placement credential ready for printing or sharing">
+    <main class="pp-content">
+      <div class="pp-page-header pp-no-print">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Student Readiness Card</h2>
+          <p class="small text-secondary-pp mb-0">Official summary of your verified skills, overall readiness score, and best-fit role.</p>
+        </div>
+        <button id="printReadinessBtn" type="button" class="btn btn-pp-primary btn-sm">
+          <i class="bi bi-printer me-1"></i> Print / Save PDF
+        </button>
+      </div>
+
+      <div id="engagementErrorBox" class="d-none mb-4"></div>
+
+      <div id="readinessCardSheet" class="pp-card pp-readiness-card-sheet p-4 p-sm-5 d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 pb-4 mb-4 border-bottom" style="border-color: var(--pp-border-subtle) !important;">
+          <div>
+            <div class="pp-brand mb-2">
+              <span class="pp-brand-icon"><i class="bi bi-compass-fill"></i></span>
+              <span>Place<span class="text-gradient">Path</span> Verified Credential</span>
+            </div>
+            <h3 id="rcStudentName" class="h3 fw-bold mb-1">—</h3>
+            <div id="rcStudentMeta" class="small text-secondary-pp">—</div>
+          </div>
+          <div class="text-center">
+            <div id="rcQrContainer" class="p-2 bg-white rounded d-inline-block mb-1"></div>
+            <div class="small text-muted-pp" style="font-size: 0.72rem;">Scan to verify</div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="p-3 rounded" style="background-color: var(--pp-bg-input);">
+              <div class="small text-muted-pp">Overall Readiness</div>
+              <div id="rcReadinessPct" class="display-6 fw-bold text-gradient">—%</div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="p-3 rounded" style="background-color: var(--pp-bg-input);">
+              <div class="small text-muted-pp">Best-Fit Role</div>
+              <div id="rcBestRole" class="h5 fw-bold mb-0 mt-1">—</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 rounded" style="background-color: var(--pp-bg-input);">
+              <div class="small text-muted-pp">XP / Level</div>
+              <div id="rcLevelXp" class="h5 fw-bold mb-0 mt-1">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h4 class="h6 fw-semibold mb-2">Quiz-Verified Skills (1.0x Weight)</h4>
+          <div id="rcVerifiedSkills" class="d-flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 border-top small text-muted-pp" style="border-color: var(--pp-border-subtle) !important;">
+          <span id="rcIssuedAt">Issued: —</span>
+          <span>Calculated by PlacePath Explainable Skill-Gap Engine</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script type="module" src="/static/js/engagement.js"></script>
+</body>
+</html>

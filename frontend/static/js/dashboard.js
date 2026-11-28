@@ -202,7 +202,7 @@ function renderRecentOpportunities(list) {
 
   container.innerHTML = list
     .map((opp) => {
-      const readiness = opp.student_readiness ?? opp.readiness_percentage;
+      const readiness = opp.match_score ?? opp.student_readiness ?? opp.readiness_percentage;
       const readinessLabel =
         typeof readiness === "number" ? `${Math.round(readiness)}% fit` : "Analyze fit";
       const typeClass = opp.type === "internship" ? "pp-badge-blue" : "pp-badge-purple";
@@ -218,7 +218,7 @@ function renderRecentOpportunities(list) {
           </div>
           <div class="d-flex justify-content-between align-items-center mt-2">
             <span class="small text-muted-pp">${escapeHtml(opp.stipend_or_salary || "Competitive")}</span>
-            <a href="${APP_ROUTES.STUDENT_OPPORTUNITIES}" class="small fw-semibold">${escapeHtml(readinessLabel)} <i class="bi bi-arrow-right"></i></a>
+            <a href="${APP_ROUTES.STUDENT_OPPORTUNITY_DETAIL}?id=${opp.id}" class="small fw-semibold">${escapeHtml(readinessLabel)} <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
       `;
@@ -303,16 +303,34 @@ async function loadDashboard() {
     if (!user) return;
     initAppShell({ role: "student", activeKey: "dashboard", user });
 
-    const res = await api.get(API_ENDPOINTS.STUDENT.DASHBOARD);
+    const [res, skillsRes, notifRes] = await Promise.all([
+      api.get(API_ENDPOINTS.STUDENT.DASHBOARD),
+      api.get(API_ENDPOINTS.STUDENT.SKILLS).catch(() => ({ data: [] })),
+      api.get(API_ENDPOINTS.NOTIFICATIONS.LIST).catch(() => ({ data: [] })),
+    ]);
     const data = res?.data || {};
+    if (!data.skills_summary && !data.skills) {
+      data.skills_summary = skillsRes?.data || [];
+    }
     latestDashboardData = data;
+
+    const opps = data.top_opportunities || data.recent_opportunities || [];
+    const deadlines =
+      data.upcoming_deadlines ||
+      [...opps].sort(
+        (a, b) => new Date(a.application_deadline) - new Date(b.application_deadline)
+      );
+    const notifications =
+      data.recent_notifications ||
+      notifRes?.data?.notifications ||
+      (Array.isArray(notifRes?.data) ? notifRes.data : []);
 
     renderKpis(data);
     renderApplicationChart(data);
     renderSkillChart(data);
-    renderRecentOpportunities(data.recent_opportunities || []);
-    renderUpcomingDeadlines(data.upcoming_deadlines || []);
-    renderRecentNotifications(data.recent_notifications || []);
+    renderRecentOpportunities(opps);
+    renderUpcomingDeadlines(deadlines);
+    renderRecentNotifications(notifications.slice(0, 5));
   } catch (err) {
     contentBox.classList.add("d-none");
     errorBox.classList.remove("d-none");

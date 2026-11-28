@@ -34,14 +34,20 @@ function bindRoutes() {
 function populateDepartments(currentDept = "") {
   const select = document.getElementById("profDepartment");
   if (!select) return;
-  const options = new Set(["CSE", "IT", "ECE", "EEE", "MECH", "CIVIL", ...APP_CONSTANTS.BRANCH_OPTIONS]);
-  if (currentDept) options.add(currentDept);
+  const knownMap = new Map(
+    APP_CONSTANTS.BRANCH_OPTIONS.map((b) =>
+      typeof b === "string" ? [b, b] : [b.value, b.label]
+    )
+  );
+  if (currentDept && !knownMap.has(currentDept)) {
+    knownMap.set(currentDept, currentDept);
+  }
   select.innerHTML = `<option value="">Select department...</option>`;
-  options.forEach((dept) => {
+  knownMap.forEach((label, value) => {
     const opt = document.createElement("option");
-    opt.value = dept;
-    opt.textContent = dept;
-    if (dept === currentDept) opt.selected = true;
+    opt.value = value;
+    opt.textContent = label;
+    if (value === currentDept) opt.selected = true;
     select.appendChild(opt);
   });
 }
@@ -234,7 +240,8 @@ function renderSkillsTable() {
       const newLevel = Number(select.value);
       select.disabled = true;
       try {
-        await api.put(API_ENDPOINTS.STUDENT.SKILL_DETAIL(skillId), {
+        await api.post(API_ENDPOINTS.STUDENT.SKILLS, {
+          skill_id: skillId,
           proficiency_level: newLevel,
         });
         showToast({ type: "success", title: "Skill Updated", message: "Proficiency level saved." });

@@ -49,6 +49,7 @@ def create_app(config_name=None):
     from app.blueprints.admin import admin_bp
     from app.blueprints.notifications import notifications_bp
     from app.blueprints.skills import skills_bp
+    from app.blueprints.roles import roles_bp
 
     # Helper to register blueprint under both /api and /api/v1 prefixes
     def register_dual_blueprint(blueprint, prefix):
@@ -68,6 +69,20 @@ def create_app(config_name=None):
     register_dual_blueprint(admin_bp, "/admin")
     register_dual_blueprint(notifications_bp, "/notifications")
     register_dual_blueprint(skills_bp, "/skills")
+    register_dual_blueprint(roles_bp, "/roles")
+
+    # Top-level route aliases expected by frontend/static/js/config.js
+    from app.blueprints.student.routes import get_readiness_card
+    from app.blueprints.admin.routes import get_admin_metrics, get_cohort_skill_gap_heatmap
+
+    app.add_url_rule("/api/readiness/card", view_func=get_readiness_card, methods=["GET"])
+    app.add_url_rule("/api/v1/readiness/card", view_func=get_readiness_card, methods=["GET"])
+    app.add_url_rule("/api/analytics/metrics", view_func=get_admin_metrics, methods=["GET"])
+    app.add_url_rule("/api/v1/analytics/metrics", view_func=get_admin_metrics, methods=["GET"])
+    app.add_url_rule("/api/analytics/placements", view_func=get_admin_metrics, methods=["GET"])
+    app.add_url_rule("/api/v1/analytics/placements", view_func=get_admin_metrics, methods=["GET"])
+    app.add_url_rule("/api/analytics/cohort-heatmap", view_func=get_cohort_skill_gap_heatmap, methods=["GET"])
+    app.add_url_rule("/api/v1/analytics/cohort-heatmap", view_func=get_cohort_skill_gap_heatmap, methods=["GET"])
 
     # Frontend Page Rendering Routes
     @app.route("/", methods=["GET"])

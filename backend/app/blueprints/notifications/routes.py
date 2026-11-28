@@ -47,6 +47,7 @@ def mark_notification_read(notif_id: int):
     }), 200
 
 
+@notifications_bp.route("/read-all", methods=["PATCH", "POST"])
 @notifications_bp.route("/mark-all-read", methods=["PATCH", "POST"])
 @login_required
 def mark_all_notifications_read():

@@ -1,53 +1,53 @@
 /* ==========================================================================
-   PlacePath Design System — Core Styles & Theme Tokens
-   Dark navy SaaS aesthetic with purple & blue accents + Light mode support
+   PlacePath Design System — Sunset Mountain Twilight Theme
+   Warm coral/peach sunset accents over deep twilight plum-indigo layers
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
-  /* Core Surfaces */
-  --pp-bg-canvas: #070b14;
-  --pp-bg-base: #0b1120;
-  --pp-bg-elevated: #11192e;
-  --pp-bg-surface: #162038;
-  --pp-bg-surface-hover: #1d2a49;
-  --pp-bg-input: #0e1629;
+  /* Core Surfaces (Deep Twilight Plum-Indigo) */
+  --pp-bg-canvas: #161229;
+  --pp-bg-base: #1e1836;
+  --pp-bg-elevated: #271f45;
+  --pp-bg-surface: #302654;
+  --pp-bg-surface-hover: #3b2f66;
+  --pp-bg-input: #19142e;
 
   /* Borders */
-  --pp-border-subtle: rgba(148, 163, 184, 0.14);
-  --pp-border-strong: rgba(148, 163, 184, 0.28);
-  --pp-border-focus: rgba(139, 92, 246, 0.65);
+  --pp-border-subtle: rgba(249, 168, 140, 0.14);
+  --pp-border-strong: rgba(249, 168, 140, 0.28);
+  --pp-border-focus: rgba(249, 168, 140, 0.65);
 
   /* Typography */
-  --pp-text-primary: #f1f5f9;
-  --pp-text-secondary: #94a3b8;
-  --pp-text-muted: #64748b;
+  --pp-text-primary: #fff5f2;
+  --pp-text-secondary: #d6c2d3;
+  --pp-text-muted: #9c859e;
   --pp-text-inverse: #ffffff;
 
-  /* Brand Accents (Purple + Blue) */
-  --pp-accent-purple: #8b5cf6;
-  --pp-accent-purple-hover: #7c3aed;
-  --pp-accent-blue: #3b82f6;
-  --pp-accent-blue-hover: #2563eb;
-  --pp-accent-cyan: #06b6d4;
-  --pp-gradient-brand: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
-  --pp-gradient-brand-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(59, 130, 246, 0.16) 100%);
+  /* Brand Accents (Sunset Coral-Peach + Dusk Rose-Plum) */
+  --pp-accent-purple: #f58a78;
+  --pp-accent-purple-hover: #e57361;
+  --pp-accent-blue: #b55e7e;
+  --pp-accent-blue-hover: #9c4b6a;
+  --pp-accent-cyan: #fca88f;
+  --pp-gradient-brand: linear-gradient(135deg, #fca88f 0%, #e06c75 52%, #9a4c78 100%);
+  --pp-gradient-brand-soft: linear-gradient(135deg, rgba(252, 168, 143, 0.18) 0%, rgba(154, 76, 120, 0.22) 100%);
 
   /* Semantic Status Colors */
-  --pp-success: #10b981;
-  --pp-success-soft: rgba(16, 185, 129, 0.14);
-  --pp-warning: #f59e0b;
-  --pp-warning-soft: rgba(245, 158, 11, 0.14);
-  --pp-danger: #ef4444;
-  --pp-danger-soft: rgba(239, 68, 68, 0.14);
-  --pp-info: #38bdf8;
-  --pp-info-soft: rgba(56, 189, 248, 0.14);
+  --pp-success: #2dd4bf;
+  --pp-success-soft: rgba(45, 212, 191, 0.14);
+  --pp-warning: #fbbf24;
+  --pp-warning-soft: rgba(251, 191, 36, 0.14);
+  --pp-danger: #fb7185;
+  --pp-danger-soft: rgba(251, 113, 133, 0.16);
+  --pp-info: #fca88f;
+  --pp-info-soft: rgba(252, 168, 143, 0.15);
 
   /* Shadows & Radii */
-  --pp-shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.35);
-  --pp-shadow-md: 0 10px 28px rgba(2, 6, 23, 0.45);
-  --pp-shadow-lg: 0 20px 50px rgba(2, 6, 23, 0.6);
-  --pp-shadow-glow: 0 0 28px rgba(124, 58, 237, 0.25);
+  --pp-shadow-sm: 0 2px 10px rgba(14, 10, 28, 0.4);
+  --pp-shadow-md: 0 10px 28px rgba(14, 10, 28, 0.5);
+  --pp-shadow-lg: 0 20px 50px rgba(10, 7, 22, 0.65);
+  --pp-shadow-glow: 0 0 28px rgba(245, 138, 120, 0.28);
 
   --pp-radius-sm: 0.5rem;
   --pp-radius-md: 0.75rem;
@@ -66,26 +66,33 @@
 }
 
 [data-theme="light"] {
-  --pp-bg-canvas: #eef2ff;
-  --pp-bg-base: #f8fafc;
+  --pp-bg-canvas: #fff1eb;
+  --pp-bg-base: #fff9f6;
   --pp-bg-elevated: #ffffff;
   --pp-bg-surface: #ffffff;
-  --pp-bg-surface-hover: #f1f5f9;
-  --pp-bg-input: #f8fafc;
+  --pp-bg-surface-hover: #fff1eb;
+  --pp-bg-input: #fffaf8;
 
-  --pp-border-subtle: rgba(15, 23, 42, 0.1);
-  --pp-border-strong: rgba(15, 23, 42, 0.2);
-  --pp-border-focus: rgba(124, 58, 237, 0.55);
+  --pp-border-subtle: rgba(48, 38, 84, 0.1);
+  --pp-border-strong: rgba(48, 38, 84, 0.22);
+  --pp-border-focus: rgba(224, 108, 88, 0.55);
 
-  --pp-text-primary: #0f172a;
-  --pp-text-secondary: #475569;
-  --pp-text-muted: #64748b;
+  --pp-text-primary: #1e1836;
+  --pp-text-secondary: #5c4766;
+  --pp-text-muted: #8c7391;
   --pp-text-inverse: #ffffff;
 
-  --pp-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --pp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
-  --pp-shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.12);
-  --pp-shadow-glow: 0 8px 24px rgba(124, 58, 237, 0.16);
+  --pp-accent-purple: #e06c58;
+  --pp-accent-purple-hover: #c95744;
+  --pp-accent-blue: #9a4c78;
+  --pp-accent-blue-hover: #803a62;
+  --pp-gradient-brand: linear-gradient(135deg, #f2846b 0%, #c85a76 55%, #7b437a 100%);
+  --pp-gradient-brand-soft: linear-gradient(135deg, rgba(242, 132, 107, 0.14) 0%, rgba(123, 67, 122, 0.14) 100%);
+
+  --pp-shadow-sm: 0 2px 8px rgba(30, 24, 54, 0.06);
+  --pp-shadow-md: 0 10px 24px rgba(30, 24, 54, 0.08);
+  --pp-shadow-lg: 0 20px 44px rgba(30, 24, 54, 0.12);
+  --pp-shadow-glow: 0 8px 24px rgba(224, 108, 88, 0.2);
 
   --bs-body-bg: var(--pp-bg-base);
   --bs-body-color: var(--pp-text-primary);
@@ -179,21 +186,21 @@ a:hover {
 
 .pp-card-hover:hover {
   transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.35);
+  border-color: rgba(249, 168, 140, 0.42);
   box-shadow: var(--pp-shadow-md);
 }
 
 .pp-card-glass {
-  background: linear-gradient(145deg, rgba(22, 32, 56, 0.85), rgba(15, 23, 42, 0.92));
+  background: linear-gradient(145deg, rgba(48, 38, 84, 0.86), rgba(30, 24, 54, 0.94));
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(249, 168, 140, 0.2);
   border-radius: var(--pp-radius-xl);
   box-shadow: var(--pp-shadow-lg);
 }
 
 [data-theme="light"] .pp-card-glass {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(15, 23, 42, 0.1);
+  border-color: rgba(48, 38, 84, 0.12);
 }
 
 .pp-card-header {
@@ -217,7 +224,7 @@ a:hover {
   font-weight: 600;
   border-radius: var(--pp-radius-sm);
   padding: 0.62rem 1.25rem;
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.32);
+  box-shadow: 0 4px 14px rgba(224, 108, 117, 0.34);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
@@ -226,7 +233,7 @@ a:hover {
   color: #ffffff;
   filter: brightness(1.07);
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.42);
+  box-shadow: 0 8px 22px rgba(245, 138, 120, 0.44);
 }
 
 .btn-pp-primary:disabled {
@@ -301,7 +308,7 @@ a:hover {
   background-color: var(--pp-bg-input);
   color: var(--pp-text-primary);
   border-color: var(--pp-accent-purple);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  box-shadow: 0 0 0 3px rgba(245, 138, 120, 0.22);
 }
 
 .pp-input.is-invalid {
@@ -352,23 +359,23 @@ a:hover {
 }
 
 .pp-badge-purple {
-  background: rgba(139, 92, 246, 0.16);
-  color: #c4b5fd;
-  border: 1px solid rgba(139, 92, 246, 0.32);
+  background: rgba(245, 138, 120, 0.16);
+  color: #fdbca8;
+  border: 1px solid rgba(245, 138, 120, 0.34);
 }
 
 [data-theme="light"] .pp-badge-purple {
-  color: #6d28d9;
+  color: #b84a39;
 }
 
 .pp-badge-blue {
-  background: rgba(59, 130, 246, 0.16);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.32);
+  background: rgba(181, 94, 126, 0.18);
+  color: #e6a4bd;
+  border: 1px solid rgba(181, 94, 126, 0.35);
 }
 
 [data-theme="light"] .pp-badge-blue {
-  color: #1d4ed8;
+  color: #833454;
 }
 
 .pp-badge-success {
@@ -532,7 +539,7 @@ a:hover {
 
 /* ---------- Landing Page Styles ---------- */
 .pp-public-nav {
-  background-color: rgba(11, 17, 32, 0.82);
+  background-color: rgba(30, 24, 54, 0.85);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--pp-border-subtle);
   position: sticky;
@@ -541,17 +548,44 @@ a:hover {
 }
 
 [data-theme="light"] .pp-public-nav {
-  background-color: rgba(248, 250, 252, 0.88);
+  background-color: rgba(255, 249, 246, 0.9);
 }
 
 .pp-hero {
   position: relative;
   overflow: hidden;
-  padding: 4.5rem 0 4rem;
+  padding: 4.5rem 0 4.5rem;
   background:
-    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22), transparent 45%),
-    radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.2), transparent 45%),
-    var(--pp-bg-base);
+    radial-gradient(ellipse at 50% 0%, rgba(252, 168, 143, 0.32), transparent 58%),
+    radial-gradient(circle at 18% 22%, rgba(224, 108, 117, 0.24), transparent 46%),
+    radial-gradient(circle at 85% 30%, rgba(154, 76, 120, 0.28), transparent 48%),
+    linear-gradient(180deg, #2d2044 0%, #1e1836 65%, #161229 100%);
+}
+
+[data-theme="light"] .pp-hero {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(252, 168, 143, 0.36), transparent 60%),
+    linear-gradient(180deg, #ffe7dc 0%, #fff4ef 65%, #fff9f6 100%);
+}
+
+.pp-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  pointer-events: none;
+  opacity: 0.35;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: bottom center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath fill='%23161229' d='M0,160 L140,95 L280,140 L460,55 L640,130 L820,45 L1020,125 L1220,70 L1440,135 L1440,200 L0,200 Z'/%3E%3Cpath fill='%23100d1f' d='M0,180 L200,120 L380,165 L580,100 L760,155 L960,95 L1180,150 L1440,115 L1440,200 L0,200 Z'/%3E%3C/svg%3E");
+}
+
+.pp-hero > .container {
+  position: relative;
+  z-index: 2;
 }
 
 .pp-hero-title {
@@ -598,10 +632,16 @@ a:hover {
   flex-direction: column;
   justify-content: space-between;
   background:
-    radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.34), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.28), transparent 55%),
-    var(--pp-bg-canvas);
+    radial-gradient(ellipse at 50% 10%, rgba(252, 168, 143, 0.34), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(154, 76, 120, 0.35), transparent 55%),
+    linear-gradient(180deg, #3b2447 0%, #24193b 55%, #161229 100%);
   border-right: 1px solid var(--pp-border-subtle);
+}
+
+[data-theme="light"] .pp-auth-aside {
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(252, 168, 143, 0.45), transparent 55%),
+    linear-gradient(180deg, #ffe2d6 0%, #f7d6dc 60%, #e9cde0 100%);
 }
 
 .pp-auth-main {

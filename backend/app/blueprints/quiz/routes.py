@@ -20,6 +20,8 @@ quiz_bp = Blueprint("quiz", __name__)
 # ============================================================================
 # 1. LIST SKILLS WITH AVAILABLE QUIZZES
 # ============================================================================
+@quiz_bp.route("", methods=["GET"])
+@quiz_bp.route("/", methods=["GET"])
 @quiz_bp.route("/skills", methods=["GET"])
 @login_required
 @role_required("student")
@@ -29,24 +31,30 @@ def list_quiz_skills():
     if not student:
         return jsonify({"success": False, "error": "NotFound", "message": "Profile not found."}), 404
 
-    # Group questions by skill
     skills_with_quizzes = Skill.query.join(QuizQuestion).group_by(Skill.id).all()
 
     student_skills_map = {ss.skill_id: ss for ss in student.skills}
     attempts = QuizAttempt.query.filter_by(student_id=student.id).all()
     passed_skill_ids = {a.skill_id for a in attempts if a.passed}
+    best_scores = {}
+    for a in attempts:
+        best_scores[a.skill_id] = max(best_scores.get(a.skill_id, 0.0), a.score_percentage)
 
     results = []
     for skill in skills_with_quizzes:
         ss = student_skills_map.get(skill.id)
+        q_count = len(skill.quiz_questions)
         results.append({
             "skill_id": skill.id,
             "skill_name": skill.name,
             "category": skill.category,
             "icon": skill.icon,
-            "total_questions": len(skill.quiz_questions),
+            "question_count": q_count,
+            "total_questions": q_count,
             "is_verified": ss.is_verified if ss else False,
             "has_passed": skill.id in passed_skill_ids,
+            "passed": skill.id in passed_skill_ids,
+            "best_score": best_scores.get(skill.id),
             "student_proficiency": ss.proficiency_level if ss else 0,
         })
 
@@ -62,6 +70,7 @@ def list_quiz_skills():
 # 2. GET QUIZ QUESTIONS (WITHOUT CORRECT ANSWERS)
 # ============================================================================
 @quiz_bp.route("/<int:skill_id>", methods=["GET"])
+@quiz_bp.route("/skill/<int:skill_id>", methods=["GET"])
 @login_required
 @role_required("student")
 def get_quiz_questions(skill_id: int):
@@ -92,6 +101,7 @@ def get_quiz_questions(skill_id: int):
 # 3. SUBMIT QUIZ & VERIFY SKILL
 # ============================================================================
 @quiz_bp.route("/<int:skill_id>/submit", methods=["POST"])
+@quiz_bp.route("/skill/<int:skill_id>/submit", methods=["POST"])
 @login_required
 @role_required("student")
 def submit_quiz(skill_id: int):

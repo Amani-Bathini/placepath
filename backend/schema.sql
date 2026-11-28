@@ -1,3 +1,4 @@
+
 -- ============================================================================
 -- PlacePath - Smart Placement & Internship Portal
 -- Complete MySQL Schema (Production DDL)

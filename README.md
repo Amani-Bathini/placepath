@@ -543,4 +543,4 @@ Project Repository: [PlacePath](https://github.com/Amani-Bathini/placepath)
 
 ---
 
-\<p align="center">   ⭐ If you find PlacePath interesting, consider giving this repository a star! \</p>
+
